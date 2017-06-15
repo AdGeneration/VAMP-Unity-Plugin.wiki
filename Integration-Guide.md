@@ -44,13 +44,13 @@ https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual
 ※ 同名のファイルが存在する場合は上書きされます。
 
 ## 3. iOS用SDKをプロジェクトに追加する
-ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.framework、ADGPlayer.frameworkを、UnityプロジェクトのiOS配下のSDKフォルダに配置してください。（SDKフォルダがない場合は作成してください。）  
+ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.framework、ADGPlayer.frameworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、利用されるアドネットワークのSDKも同様に配置してください。 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDKをプロジェクトに追加する
-ダウンロードしたVAMP_Android_vx.x.xフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.jarを、UnityプロジェクトのAndroidフォルダ（AndroidManifest.xmlと同階層）に配置してください。  
+ダウンロードしたVAMP_Android_vx.x.xフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.jarを、UnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 その他、利用されるアドネットワークのSDKも同様に配置してください。  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
