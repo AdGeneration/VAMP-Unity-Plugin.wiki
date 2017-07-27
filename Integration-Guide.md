@@ -14,11 +14,11 @@ Unity Plugin
 https://github.com/AdGeneration/VAMP-Unity-Plugin/releases
 
 ※VAMP最新SDKでの動作を保証しておりません。下記のリンクのバージョンをご使用ください。
-Android SDK
+Android SDK v1.2.0
 https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/1.2.0
 
-iOS SDK
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/1.2.1
+iOS SDK v1.2.1
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/1.2.1    
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
