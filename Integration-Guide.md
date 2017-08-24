@@ -13,12 +13,11 @@ Unityでの開発に必要な環境がインストールされていることを
 Unity Plugin  
 https://github.com/AdGeneration/VAMP-Unity-Plugin/releases
 
-※VAMP最新SDKでの動作を保証しておりません。下記のリンクのバージョンをご使用ください。
-Android SDK v1.2.0
-https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/1.2.0
+iOS SDK  
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
-iOS SDK v1.2.1
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/1.2.1    
+Android SDK  
+https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -27,9 +26,6 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/1.2.1
 #### 2.2 VAMP_UnityPluginフォルダの中のvamp_for_unity.unitypackageを選択し、インポートします。
 <a href="images/man_2_2.png" target="unity_man"><kbd><img src="images/man_2_2.png" width="480" alt="packageのインポート"></kbd></a>  
 
-※ Androidのみ  
-AndroidManifest.xmlが既にプロジェクト内に存在している場合、packageに含まれているAndroidManifest.xmlはインポートせず、以下のページの「AndroidManifest.xmlの設定」を参考にActivityとpermissionの設定を追加してください。  
-https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual
 
 #### 2.3 Assets配下に以下の構成でファイルが格納されます。
 
@@ -51,8 +47,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDKをプロジェクトに追加する
-ダウンロードしたVAMP_Android_vx.x.xフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.jarを、UnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
-その他、利用されるアドネットワークのSDKも同様に配置してください。  
+ダウンロードしたSDK_forUnityフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
@@ -162,18 +157,67 @@ VAMPUnitySDK.setDebugMode (true);
 
 ## 9. iOS用xcodeライブラリ設定
 以下のライブラリを Xcode プロジェクトに追加します。  
-AdSupport  
-AVFoundation  
-CoreGraphics  
-CoreLocation  
-CoreTelephony  
-MediaPlayer  
-QuartzCore  
-StoreKit  
-SystemConfiguration  
+AdSupport.framework  
+AVFoundation.framework  
+CoreGraphics.framework  
+CoreLocation.framework  
+CoreTelephony.framework  
+MediaPlayer.framework  
+QuartzCore.framework  
+StoreKit.framework  
+SystemConfiguration.framework  
 libz.tbd or libz.dylib  
+AudioToolbox.framework  
+CFNetwork.framework  
+CoreMedia.framework  
+Foundation.framework  
+UIKit.framework  
+WebKit.framework  
+libsqlite3.dylib or libsqlite3.tbd  
+GLKit.framework  
+MessageUI.framework  
+libxml2.tbd  
 
 ## 10. iOS用xcode設定
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
+
+## 11. Android用AndroidManifest.xml設定
+Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに、以下のように設定を追加します。
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+```
+```
+<!--applovin-->
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
+	android:configChanges="orientation|screenSize" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+
+<!--maio-->
+<activity
+	android:name="jp.maio.sdk.android.AdFullscreenActivity"
+	android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+	android:hardwareAccelerated="true"
+	android:label="maiosdk"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+	<intent-filter>
+		<data android:scheme="jp.maio.sdk.android" />
+		<action android:name="android.intent.action.VIEW" />
+		<category android:name="android.intent.category.DEFAULT" />
+		<category android:name="android.intent.category.BROWSABLE" />
+	</intent-filter>
+</activity>
+
+<!-- Vungle -->
+<activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+<activity android:name="com.vungle.publisher.MraidFullScreenAdActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+```
+
