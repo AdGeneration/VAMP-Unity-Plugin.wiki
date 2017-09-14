@@ -17,7 +17,8 @@ iOS SDK
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v1.2.3  
+※Unity対応の最新バージョンはv1.2.3です。
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
