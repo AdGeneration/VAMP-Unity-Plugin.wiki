@@ -6,7 +6,7 @@ Unityでの開発に必要な環境がインストールされていることを
 |platform|version|
 |---|---|
 |Unity|5.6+|
-|iOS|7.1+|
+|iOS|8.0+|
 |Android|4.1+|
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
@@ -17,8 +17,8 @@ iOS SDK
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v1.2.3  
-※Unity対応の最新バージョンはv1.2.3です。
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v1.2.5  
+※Unity対応の最新バージョンはv1.2.5です。
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -178,6 +178,7 @@ libsqlite3.dylib or libsqlite3.tbd
 GLKit.framework  
 MessageUI.framework  
 libxml2.tbd  
+CoreMotion.framework  
 
 ## 10. iOS用xcode設定
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
@@ -197,6 +198,11 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
 	android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+
+<!-- FAN -->
+<activity android:name="com.facebook.ads.AudienceNetworkActivity"
+	android:hardwareAccelerated="true"
+	android:configChanges="keyboardHidden|orientation|screenSize"/>
 
 <!--maio-->
 <activity
