@@ -47,9 +47,11 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v1.2.5
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
-## 4. Android用SDKをプロジェクトに追加する
-ダウンロードしたSDK_forUnityフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
+## 4. Android用SDK、jsをプロジェクトに追加する
+ダウンロードしたforUnity/SDK_forUnityフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
+ダウンロードしたforUnity/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）  
+<a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
 
@@ -219,6 +221,24 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	</intent-filter>
 </activity>
 
+<!-- Tapjoy -->
+<activity
+	android:name="com.tapjoy.TJAdUnitActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:hardwareAccelerated="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+	android:name="com.tapjoy.mraid.view.ActionHandler"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.mraid.view.Browser"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.TJContentActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar"
+	android:hardwareAccelerated="true" />
+
 <!-- Vungle -->
 <activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
 	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
@@ -228,3 +248,13 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
 ```
 
+## 12. Androidライブラリ追加
+環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。  
+cardview-v7-x.x.x.aar  
+parcent-x.x.x.aar  
+※ x.x.xはバージョン番号  
+※ 格納場所　　
+```
+[Android SDKディレクトリ]/extras/android/m2repository/com/android/support/cardview-v7/XX.X.X/cardview-v7-XX.X.X.aar  
+[Android SDKディレクトリ]/extras/android/m2repository/com/android/support/parcent/XX.X.X/parcent-XX.X.X.aar
+```
