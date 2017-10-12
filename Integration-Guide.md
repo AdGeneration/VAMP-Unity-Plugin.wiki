@@ -181,6 +181,13 @@ GLKit.framework
 MessageUI.framework  
 libxml2.tbd  
 CoreMotion.framework  
+Security.framework  
+ImageIO.framework  
+CoreData.framework  
+MapKit.framework  
+MobileCoreServices.framework  
+PassKit.framework  
+libc++.tbd  
 
 ## 10. iOS用xcode設定
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
