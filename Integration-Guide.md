@@ -41,13 +41,13 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 ※ 同名のファイルが存在する場合は上書きされます。
 
 ## 3. iOS用SDKをプロジェクトに追加する
-ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.framework、ADGPlayer.frameworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
+ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.frameworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、利用されるアドネットワークのSDKも同様に配置してください。 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDK、jsをプロジェクトに追加する
-ダウンロードしたforUnity/SDK_forUnityフォルダの中に入っているVAMP-vx.x.x.jar、ADGPlayer-x.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
+ダウンロードしたforUnity/SDK_forUnityフォルダの中に入っているVAMP-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 ダウンロードしたforUnity/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
@@ -205,7 +205,8 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 <!--applovin-->
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
 	android:configChanges="orientation|screenSize" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
+	android:configChanges="orientation|screenSize" />
 
 <!-- FAN -->
 <activity android:name="com.facebook.ads.AudienceNetworkActivity"
