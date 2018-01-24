@@ -24,7 +24,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 <a href="images/man_2_1.png" target="unity_man"><kbd><img src="images/man_2_1.png" width="480" alt="packageのインポート画面呼び出し"></kbd></a>  
 
 #### 2.2 VAMP_UnityPluginフォルダの中のvamp_for_unity.unitypackageを選択し、インポートします。
-<a href="images/man_2_2.png" target="unity_man"><kbd><img src="images/man_2_2.png" width="480" alt="packageのインポート"></kbd></a>  
+<a href="images/man_2_2.png" target="unity_man"><kbd><img src="images/man_2_2.png" width="354" alt="packageのインポート"></kbd></a>  
 
 
 #### 2.3 Assets配下に以下の構成でファイルが格納されます。
@@ -32,7 +32,6 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 ```
 ・plugins
 ├ VAMPUnitySDK.cs
-├ VAMPMonoBehaviour.cs
 ├・Android
 │└AndroidManifest.xml
 └・iOS
@@ -40,8 +39,10 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 ```
 ※ 同名のファイルが存在する場合は上書きされます。
 
+※ VAMPMonoBehaviour.csはv2.0.3から不要となりました。
+
 ## 3. iOS用SDKをプロジェクトに追加する
-ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.frameworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
+ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、利用されるアドネットワークのSDKも同様に配置してください。 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
@@ -63,7 +64,7 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 ## 6. 広告表示を実装する
 
 ### 実装例
-~~~java
+~~~C#
 public class SDKTest : MonoBehaviour {
 	#if UNITY_IPHONE
 	//iOS用のページIDをセット
@@ -72,73 +73,107 @@ public class SDKTest : MonoBehaviour {
 	//Android用のページIDをセット
 	private string placementID = "*****";
 	#endif
-
-	// VAMP初期化
-	VAMPUnitySDK.setTestMode (true);
-	VAMPUnitySDK.setDebugMode (true);
-	VAMPUnitySDK.initVAMP(GameObject.Find("SDKTest"), placementID);
-
-	// LOAD
+	
+	~~~ VAMP初期化 ~~~
+	
+	// trueを指定すると収益が発生しないテスト広告が配信されるようになります。
+	// ストアに申請する際は必ずfalseを設定してください
+	VAMPUnitySDK.setTestMode(false);
+	
+	// trueを指定するとログを詳細に出力するデバッグモードになります
+	VAMPUnitySDK.setDebugMode(false);
+	
+	// VAMPを初期化します。必ずLoadより先に実行してください
+	VAMPUnitySDK.initVAMP(gameObject, placementID);
+	
+	~~~ LOAD ~~~
+	
+	// 動画広告がまだ準備されていないときはロードを開始します
 	if (!VAMPUnitySDK.isReady()) {
-		VAMPUnitySDK.load ();
+		VAMPUnitySDK.load();
 	}
-
-	// SHOW
-	if (VAMPUnitySDK.isReady ()) {
-		VAMPUnitySDK.show ();
+	
+	~~~ SHOW ~~~
+	
+	// 動画広告が準備できているときは広告を表示します
+	if (VAMPUnitySDK.isReady()) {
+		VAMPUnitySDK.show();
 	}
 }
 ~~~
 
 ### 広告の表示と終了
 VAMPUnitySDKクラスの準備を行います。（リスナーセットなど）
-~~~java
-VAMPUnitySDK.initVAMP(GameObject obj, string _placementID);
+
+~~~C#
+VAMPUnitySDK.initVAMP(GameObject obj, string placementID);
 ~~~
 ***
-再生する動画を準備します。  
-~~~java
+
+再生する動画を準備します。
+  
+~~~C#
 VAMPUnitySDK.load();
 ~~~
 ***
+
 広告を表示します。※動画が再生されます。  
-~~~java
+
+~~~C#
 VAMPUnitySDK.show();
 ~~~
 ***
 
 ### メッセージの受け取り
-動画表示の準備完了
-~~~java
-void VAMPDidReceive(string msg){
-    //動画表示の準備完了時の処理を記述する
-}
-~~~
+VAMPからのメッセージを受け取る場合は以下のメソッドを実装してください。
 ***
-動画準備or表示失敗
-~~~java
-void VAMPDidFail(string msg){
-    //動画準備or表示失敗時の処理を記述する
-}
-~~~
-***
-動画再生正常終了（インセンティブ付与可能）
-~~~java
-void VAMPDidComplete(string msg){
-    //動画再生正常終了（インセンティブ付与可能）時の処理を記述する
-}
-~~~
-***
-動画プレーヤーやエンドカードが表示終了  
-＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞  
-~~~java
-void VAMPDidClose(string msg){
-    //動画プレーヤーやエンドカードが表示終了時の処理を記述する
+
+ロードが完了し、広告表示できる状態になった時に通知されます。
+
+~~~C#
+void VAMPDidReceive(string msg) {
+	// 動画表示の準備完了時の処理を記述する
 }
 ~~~
 ***
 
+広告のロード時や表示時にエラーが発生した時に通知されます。
 
+~~~C#
+void VAMPDidFail(string msg) {
+	// 動画準備or表示失敗時の処理を記述する
+}
+~~~
+***
+
+インセンティブ付与可能になったタイミングで通知されます。
+
+~~~C#
+void VAMPDidComplete(string msg) {
+	// 動画再生正常終了（インセンティブ付与可能）時の処理を記述する
+}
+~~~
+***
+
+広告が閉じられた時に通知されます。
+ユーザキャンセルなども含まれるのため、インセンティブ付与はVAMPDidCompleteで判定してください。
+
+~~~C#
+void VAMPDidClose(string msg) {
+	// 表示終了時の処理を記述する
+}
+~~~
+***
+
+広告準備完了から55分経つと取得した広告の表示はできてもRTBの収益は発生しません。
+この通知を受け取ったら、もう一度Loadからやり直す必要があります。
+
+~~~C#
+void VAMPDidExpired(string msg) {
+	// 有効期限切れ時の処理を記述する
+}
+~~~
+***
 
 ## 7. テストモード
 
@@ -146,15 +181,17 @@ void VAMPDidClose(string msg){
 RTB案件は配信されません。  
 （アプリをリリースするときは必ず本コードは削除してください）  
 ※連携可能なアドネットワークに限ります
-~~~java
-VAMPUnitySDK.setTestMode (true);
+
+~~~C#
+VAMPUnitySDK.setTestMode(true);
 ~~~
 
 ## 8. デバッグモード
 デバッグモードをONにすることで、デバッグレベルのログを確認することが可能になります。  
 同時に、連携可能なアドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
-~~~java
-VAMPUnitySDK.setDebugMode (true);
+
+~~~C#
+VAMPUnitySDK.setDebugMode(true);
 ~~~
 
 ## 9. iOS用xcodeライブラリ設定
@@ -203,13 +240,15 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 ```
 ```
 <!--applovin-->
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
+<activity
+	android:name="com.applovin.adview.AppLovinInterstitialActivity"
 	android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
 	android:configChanges="orientation|screenSize" />
 
 <!-- FAN -->
-<activity android:name="com.facebook.ads.AudienceNetworkActivity"
+<activity
+	android:name="com.facebook.ads.AudienceNetworkActivity"
 	android:hardwareAccelerated="true"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
 
@@ -247,10 +286,12 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:hardwareAccelerated="true" />
 
 <!-- Vungle -->
-<activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
+<activity
+	android:name="com.vungle.publisher.VideoFullScreenAdActivity"
 	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
-<activity android:name="com.vungle.publisher.MraidFullScreenAdActivity"
+<activity
+	android:name="com.vungle.publisher.MraidFullScreenAdActivity"
 	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
 ```
