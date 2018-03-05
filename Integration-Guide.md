@@ -11,13 +11,13 @@ Unityでの開発に必要な環境がインストールされていることを
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v2.0.4
 
 iOS SDK  
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/2.0.4
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases  
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v2.0.4
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -44,24 +44,143 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 ## 3. iOS用SDKをプロジェクトに追加する
 ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、利用されるアドネットワークのSDKも同様に配置してください。 
+
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDK、jsをプロジェクトに追加する
 ダウンロードしたforUnity/SDK_forUnityフォルダの中に入っているVAMP-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
-ダウンロードしたforUnity/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）  
+ダウンロードしたforUnity/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
+  
 <a href="images/man_4.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
 
-## 5. Google Play Servicesを設定する
+## 5. 【iOS】その他のフレームワークをXcodeプロジェクトに追加する
+以下のライブラリを Xcode プロジェクトに追加します。  
+AdSupport.framework  
+AVFoundation.framework  
+CoreGraphics.framework  
+CoreLocation.framework  
+CoreTelephony.framework  
+MediaPlayer.framework  
+QuartzCore.framework  
+StoreKit.framework  
+SystemConfiguration.framework  
+libz.tbd or libz.dylib  
+AudioToolbox.framework  
+CFNetwork.framework  
+CoreMedia.framework  
+Foundation.framework  
+UIKit.framework  
+WebKit.framework  
+libsqlite3.dylib or libsqlite3.tbd  
+GLKit.framework  
+MessageUI.framework  
+libxml2.tbd  
+CoreMotion.framework  
+Security.framework  
+ImageIO.framework  
+CoreData.framework  
+MapKit.framework  
+MobileCoreServices.framework  
+PassKit.framework  
+libc++.tbd  
+
+## 6. 【iOS】Xcodeプロジェクトに設定を追加する
+iOSアプリでは、Xcodeにて以下の設定が必要です。  
+Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
+<a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
+
+## 7. 【Android】Google Play Servicesを設定する
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。  
   
 UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。  
 
+## 8. 【Android】その他のライブラリを追加する
+環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。
 
-## 6. 広告表示を実装する
+- cardview-v7-x.x.x.aar
+- constraint-layout-x.x.x.aar
+- ~~parcent-x.x.x.aar~~
+
+※ x.x.xはバージョン番号  
+※ parcentは**nend SDK 4.0.4**からは不要になりました。代わりにconstraint-layoutが必須となります  
+※ 格納場所
+
+```
+[Android SDKディレクトリ]/extras/android/m2repository/com/android/support/cardview-v7/x.x.x/cardview-v7-x.x.x.aar  
+[Android SDKディレクトリ]/extras/m2repository/com/android/support/constraint/constraint-layout/x.x.x/constraint-layout-x.x.x.aar
+```
+
+## 9. 【Android】AndroidManifest.xmlを設定する
+Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに、以下のように設定を追加します。
+
+```
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+```
+```
+<!--applovin-->
+<activity
+	android:name="com.applovin.adview.AppLovinInterstitialActivity"
+	android:configChanges="orientation|screenSize" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
+	android:configChanges="orientation|screenSize" />
+
+<!-- FAN -->
+<activity
+	android:name="com.facebook.ads.AudienceNetworkActivity"
+	android:hardwareAccelerated="true"
+	android:configChanges="keyboardHidden|orientation|screenSize"/>
+
+<!--maio-->
+<activity
+	android:name="jp.maio.sdk.android.AdFullscreenActivity"
+	android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
+	android:hardwareAccelerated="true"
+	android:label="maiosdk"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+	<intent-filter>
+		<data android:scheme="jp.maio.sdk.android" />
+		<action android:name="android.intent.action.VIEW" />
+		<category android:name="android.intent.category.DEFAULT" />
+		<category android:name="android.intent.category.BROWSABLE" />
+	</intent-filter>
+</activity>
+
+<!-- Tapjoy -->
+<activity
+	android:name="com.tapjoy.TJAdUnitActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:hardwareAccelerated="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+	android:name="com.tapjoy.mraid.view.ActionHandler"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.mraid.view.Browser"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.TJContentActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar"
+	android:hardwareAccelerated="true" />
+
+<!-- Vungle -->
+<activity
+	android:name="com.vungle.publisher.VideoFullScreenAdActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+<activity
+	android:name="com.vungle.publisher.MraidFullScreenAdActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+```
+
+## 10. 広告表示を実装する
 
 ### 実装例
 ~~~C#
@@ -175,7 +294,7 @@ void VAMPDidExpired(string msg) {
 ~~~
 ***
 
-## 7. テストモード
+## 11. テストモード
 
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
@@ -186,7 +305,7 @@ RTB案件は配信されません。
 VAMPUnitySDK.setTestMode(true);
 ~~~
 
-## 8. デバッグモード
+## 12. デバッグモード
 デバッグモードをONにすることで、デバッグレベルのログを確認することが可能になります。  
 同時に、連携可能なアドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
 
@@ -194,115 +313,18 @@ VAMPUnitySDK.setTestMode(true);
 VAMPUnitySDK.setDebugMode(true);
 ~~~
 
-## 9. iOS用xcodeライブラリ設定
-以下のライブラリを Xcode プロジェクトに追加します。  
-AdSupport.framework  
-AVFoundation.framework  
-CoreGraphics.framework  
-CoreLocation.framework  
-CoreTelephony.framework  
-MediaPlayer.framework  
-QuartzCore.framework  
-StoreKit.framework  
-SystemConfiguration.framework  
-libz.tbd or libz.dylib  
-AudioToolbox.framework  
-CFNetwork.framework  
-CoreMedia.framework  
-Foundation.framework  
-UIKit.framework  
-WebKit.framework  
-libsqlite3.dylib or libsqlite3.tbd  
-GLKit.framework  
-MessageUI.framework  
-libxml2.tbd  
-CoreMotion.framework  
-Security.framework  
-ImageIO.framework  
-CoreData.framework  
-MapKit.framework  
-MobileCoreServices.framework  
-PassKit.framework  
-libc++.tbd  
+## 13. ユーザ属性ターゲティング
+アドネットワークSDKのユーザ属性ターゲティング機能と連携することが可能です。
 
-## 10. iOS用xcode設定
-iOSアプリでは、Xcodeにて以下の設定が必要です。  
-Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
-<a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
+~~~C#
+var targeting = new VAMPUnitySDK.Targeting();
 
-## 11. Android用AndroidManifest.xml設定
-Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに、以下のように設定を追加します。
+// 性別をセットします (UNKNOWN/MALE/FEMALE)
+targeting.Gender = VAMPUnitySDK.Gender.FEMALE;
 
-```
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-```
-```
-<!--applovin-->
-<activity
-	android:name="com.applovin.adview.AppLovinInterstitialActivity"
-	android:configChanges="orientation|screenSize" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
-	android:configChanges="orientation|screenSize" />
+// 誕生日をセットします (年(西暦), 月, 日)
+targeting.Birthday = new VAMPUnitySDK.Birthday(1980, 2, 20);
 
-<!-- FAN -->
-<activity
-	android:name="com.facebook.ads.AudienceNetworkActivity"
-	android:hardwareAccelerated="true"
-	android:configChanges="keyboardHidden|orientation|screenSize"/>
-
-<!--maio-->
-<activity
-	android:name="jp.maio.sdk.android.AdFullscreenActivity"
-	android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
-	android:hardwareAccelerated="true"
-	android:label="maiosdk"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
-	<intent-filter>
-		<data android:scheme="jp.maio.sdk.android" />
-		<action android:name="android.intent.action.VIEW" />
-		<category android:name="android.intent.category.DEFAULT" />
-		<category android:name="android.intent.category.BROWSABLE" />
-	</intent-filter>
-</activity>
-
-<!-- Tapjoy -->
-<activity
-	android:name="com.tapjoy.TJAdUnitActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:hardwareAccelerated="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
-<activity
-	android:name="com.tapjoy.mraid.view.ActionHandler"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.mraid.view.Browser"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.TJContentActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar"
-	android:hardwareAccelerated="true" />
-
-<!-- Vungle -->
-<activity
-	android:name="com.vungle.publisher.VideoFullScreenAdActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
-<activity
-	android:name="com.vungle.publisher.MraidFullScreenAdActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-```
-
-## 12. Androidライブラリ追加
-環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。  
-cardview-v7-x.x.x.aar  
-parcent-x.x.x.aar  
-※ x.x.xはバージョン番号  
-※ 格納場所　　
-```
-[Android SDKディレクトリ]/extras/android/m2repository/com/android/support/cardview-v7/XX.X.X/cardview-v7-XX.X.X.aar  
-[Android SDKディレクトリ]/extras/android/m2repository/com/android/support/parcent/XX.X.X/parcent-XX.X.X.aar
-```
+VAMPUnitySDK.setTargeting(targeting);
+~~~
+対応アドネットワーク: AdMob, nend(v4.0.3以降)
