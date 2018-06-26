@@ -107,7 +107,8 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 
 以下のライブラリをAndroidディレクトリ配下に追加します。
 
-- play-services-ads-x.x.x.aar
+- play-services-ads-base-x.x.x.aar
+- play-services-ads-lite-x.x.x.aar
 - play-services-ads-identifier-x.x.x.aar
 - play-services-base-x.x.x.aar
 - play-services-basement-x.x.x.aar
