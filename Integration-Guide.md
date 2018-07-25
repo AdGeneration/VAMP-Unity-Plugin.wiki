@@ -11,13 +11,13 @@ Unityでの開発に必要な環境がインストールされていることを
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.0.3
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.0.4
 
 iOS SDK  
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.0.3
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.0.4
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.3
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.4
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -42,8 +42,8 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.3
 ※ VAMPMonoBehaviour.csはv2.0.3から不要となりました。
 
 ## 3. iOS用SDKをプロジェクトに追加する
-ダウンロードしたiOS_vx.x.xフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
-その他、利用されるアドネットワークのSDKも同様に配置してください。
+ダウンロードしたiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
+その他、アドネットワークのSDKも同様に配置してください。
 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
@@ -231,6 +231,18 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:name="com.mobvista.msdk.reward.player.MVRewardVideoActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+
+<!-- MoPub -->
+<activity
+	android:name="com.mopub.common.MoPubBrowser"
+	android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity
+	android:name="com.mopub.mobileads.RewardedMraidActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize" />
+<activity
+	android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize" />
+
 ```
 
 ## 10. 広告表示を実装する
@@ -256,7 +268,7 @@ public class SDKTest : MonoBehaviour {
 	VAMPUnitySDK.setDebugMode(false);
 
 	// VAMPを初期化します。必ずLoadより先に実行してください
-	VAMPUnitySDK.initVAMP(gameObject, placementID);
+	VAMPUnitySDK.initialize(placementID);
 
 	~~~ LOAD ~~~
 
@@ -273,3 +285,7 @@ public class SDKTest : MonoBehaviour {
 	}
 }
 ~~~
+
+## 11. FAQ
+その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
+https://ad-generation.jp/support/help/faqs/rewardedvideoad#q9
