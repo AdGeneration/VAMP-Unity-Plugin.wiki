@@ -146,10 +146,6 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-
-<!-- for Vungle -->
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-<uses-permission android:name="android.permission.WAKE_LOCK" />
 ```
 ```
 <!--applovin-->
@@ -182,49 +178,6 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar"
 	android:hardwareAccelerated="true" />
-
-<!-- Vungle -->
-<activity
-	android:name="com.vungle.warren.ui.VungleActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-	android:launchMode="singleTop"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-
-<!-- android-job for Vungle -->
-<service
-	android:name="com.evernote.android.job.v21.PlatformJobService"
-	android:exported="false"
-	android:permission="android.permission.BIND_JOB_SERVICE" />
-<service
-	android:name="com.evernote.android.job.v14.PlatformAlarmService"
-	android:exported="false"
-	android:permission="android.permission.BIND_JOB_SERVICE" />
-<service
-	android:name="com.evernote.android.job.v14.PlatformAlarmServiceExact"
-	android:exported="false" />
-<receiver
-	android:name="com.evernote.android.job.v14.PlatformAlarmReceiver"
-	android:exported="false" >
-	<intent-filter>
-		<!-- Keep the filter for legacy intents -->
-		<action android:name="com.evernote.android.job.v14.RUN_JOB" />
-		<action android:name="net.vrallev.android.job.v14.RUN_JOB" />
-	</intent-filter>
-</receiver>
-<receiver
-	android:name="com.evernote.android.job.JobBootReceiver"
-	android:exported="false" >
-	<intent-filter>
-		<action android:name="android.intent.action.BOOT_COMPLETED" />
-		<action android:name="android.intent.action.QUICKBOOT_POWERON" />
-		<action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
-		<action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-	</intent-filter>
-</receiver>
-<service
-	android:name="com.evernote.android.job.JobRescheduleService"
-	android:exported="false"
-	android:permission="android.permission.BIND_JOB_SERVICE" />
 
 <!-- Mintegral -->
 <activity
