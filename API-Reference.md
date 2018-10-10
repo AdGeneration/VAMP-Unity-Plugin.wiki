@@ -1,6 +1,6 @@
-Version： v3.0.4
+Version： v3.0.5
 
-対応OS： Android4.3以降、iOS8.0以降
+対応OS： Android4.3以降、iOS9.0以降
 
 # API Reference
 - VAMPUnitySDK Class
@@ -89,10 +89,7 @@ Version： v3.0.4
         - [VAMPUnitySDK.MessageUtil Class](#vampunitysdkmessageutil-class)
             - Methods
                 - [VAMPUnitySDK.MessageUtil.ParseMessage](#vampunitysdkmessageutilparsemessage)
-        - [VAMPUnitySDK.SDKUtil Class](#vampunitysdksdkutil-class)
-            - Methods
-                - [VAMPUnitySDK.SDKUtil.GetAdnwSDKVersion](#vampunitysdksdkutilgetadnwsdkversion)
-        - [VAMPUnitySDK.DeviceUtil Class](#vampunitysdkdeviceutil-class)
+        - [VAMPUnitySDK.DeviceUtil Class (deprecated)](#vampunitysdkdeviceutil-classdeprecated)
             - Methods
                 - [VAMPUnitySDK.DeviceUtil.GetInfo](#vampunitysdkdeviceutilgetinfo)
 - Callback Methods
@@ -295,7 +292,7 @@ public static void initializeAdnwSDK(string placementID, InitializeState state, 
 |---|---|
 |placementiD|アドネットワークSDKの初期化を行う広告枠ID|
 |state|[InitializeState](#vampunitysdkinitializestate)|
-|duration|アドネットワークSDKを呼び出す感覚(秒単位)。最小4秒、最大60秒。デフォルトは10秒。|
+|duration|アドネットワークSDKを呼び出す間隔(秒単位)。最小4秒、最大60秒。デフォルトは10秒。|
 
 ***
 
@@ -310,7 +307,7 @@ public static void initializeAdnwSDK(string placementID, string state, int durat
 |---|---|
 |placementiD|アドネットワークSDKの初期化を行う広告枠ID|
 |state|[InitializeState](#vampunitysdkinitializestate)の文字列|
-|duration|アドネットワークSDKを呼び出す感覚(秒単位)。最小4秒、最大60秒。デフォルトは10秒。|
+|duration|アドネットワークSDKを呼び出す間隔(秒単位)。最小4秒、最大60秒。デフォルトは10秒。|
 ***
 #### VAMPUnitySDK.setMediationTimeout
 ~~~C#
@@ -918,26 +915,7 @@ VAMPからの通知をSendMessageにより取得した場合はこのメソッ�
 パースした文字列の配列
 ***
 
-## VAMPUnitySDK.SDKUtil CLass
-### Methods
-#### VAMPUnitySDK.SDKUtil.GetAdnwSDKVersion
-~~~C#
-public static string GetAdnwSDKVersion(string adnw)
-~~~
-指定したアドネットワークのSDKバージョンを取得します。  
-※iOSのみサポート  
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|adnw|SDKバージョンを取得するアドネットワークの名前|
-
-##### 戻り値
-指定したアドネットワークのSDKバージョン  
-取得できなかった場合は"unknown"を返します。
-***
-
-## VAMPUnitySDK.DeviceUtil Class
+## VAMPUnitySDK.DeviceUtil Class(deprecated)
 ### Methods
 #### VAMPUnitySDK.DeviceUtil.GetInfo
 ~~~C#
