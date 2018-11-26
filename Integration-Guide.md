@@ -1,23 +1,28 @@
 # Unity Plugin 実装マニュアル / 動画リワード広告（VAMP）
 ## はじめに
 Unityでの開発に必要な環境がインストールされていることを前提としています。  
-※Unityのバージョンは2018.2.11f1、2017.2.3p4で動作確認しています。
 
 ### 対応バージョン
 |platform|version|
 |---|---|
 |iOS|9.0+|
-|Android|4.3+|
+|Android|4.4+|
+
+### 動作確認環境
+|             |ver.          |
+|:-----------:|:------------:|
+|Unity        |2017.2.4p1, 2018.2.7f1|
+|Xcode        |10.1   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.0.5
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.0.6
 
 iOS SDK  
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.0.5
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.0.6
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.5
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.6
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -30,7 +35,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.5
 #### 2.3 Assets配下に以下の構成でファイルが格納されます。
 
 ```
-・plugins
+・Plugins
 ├ VAMPUnitySDK.cs
 ├・Android
 │└AndroidManifest.xml
@@ -40,6 +45,8 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.5
 ※ 同名のファイルが存在する場合は上書きされます。
 
 ※ VAMPMonoBehaviour.csはv2.0.3から不要となりました。
+
+※ pluginsからPluginsにv3.0.6からフォルダ名を変更しました。
 
 ## 3. iOS用SDKをプロジェクトに追加する
 ダウンロードしたiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
@@ -53,8 +60,8 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.5
 <a href="images/man_4_1.png" target="unity_man"><kbd><img src="images/man_4_1.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 ダウンロードしたforUnity/assets/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
 
-~~<a href="images/man_4_2.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
-ダウンロードしたforUnity/assetsフォルダの中に入っているhtmlファイルをUnityプロジェクトのAndroid配下のassetsフォルダに配置してください。（assetsフォルダがない場合は作成してください。）~~  
+<a href="images/man_4_2.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
+~~ダウンロードしたforUnity/assetsフォルダの中に入っているhtmlファイルをUnityプロジェクトのAndroid配下のassetsフォルダに配置してください。（assetsフォルダがない場合は作成してください。）~~  
 ※v3.0.5からは不要です。
 
 <a href="images/man_4_3.png" target="unity_man"><kbd><img src="images/man_4_3.png" width="480" alt="Androidのhtmlインポート"></kbd></a>  
@@ -101,26 +108,12 @@ iOSアプリでは、Xcodeにて以下の設定が必要です。
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
 
-※MoPubの設定についてはこちらをご参考下さい。  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/blob/master/sampleApp/Assets/MoPub/Editor/MoPubPostBuildiOS.cs  
-
 ※MoPubはXcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。
 
 ## 7. 【Android】Google Play Servicesを設定する
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。  
 
 UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。
-
-以下のライブラリをAndroidディレクトリ配下に追加します。
-
-- play-services-ads-base-x.x.x.aar
-- play-services-ads-lite-x.x.x.aar
-- play-services-ads-identifier-x.x.x.aar
-- play-services-base-x.x.x.aar
-- play-services-basement-x.x.x.aar
-- play-services-location-x.x.x.aar
-
-※ x.x.xはバージョン番号
 
 ## 8. 【Android】その他のライブラリを追加する
 環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。
@@ -148,26 +141,62 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 ## 9. 【Android】AndroidManifest.xmlを設定する
 Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに、以下のように設定を追加します。
 
+### AdGeneration(VAMP)
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
 ```
+
+### 接続先アドネットワーク
+
+#### AdMob
 ```xml
-<!--applovin-->
-<activity
-	android:name="com.applovin.adview.AppLovinInterstitialActivity"
+<meta-data
+	android:name="com.google.android.gms.ads.APPLICATION_ID"
+	android:value="[ADMOB_APP_ID]"/>
+```
+[ADMOB_APP_ID]にAdMobのAppIDを指定してください。  
+この\<meta-data\>タグはAdMob 17.0.0から必須です。  
+この設定に失敗した場合は以下のメッセージがログに表示され、アプリはクラッシュします。  
+"The Google Mobile Ads SDK was initialized incorrectly."
+
+#### AppLovin
+
+```xml
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+
+```xml
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
 	android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
 	android:configChanges="orientation|screenSize" />
+```
 
-<!-- FAN -->
+#### FAN
+```xml
 <activity
 	android:name="com.facebook.ads.AudienceNetworkActivity"
 	android:hardwareAccelerated="true"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
+```
 
-<!-- Tapjoy -->
+#### maio
+
+新たに追加するpermissionはありません。
+
+#### nend
+
+```xml
+<meta-data
+	android:name="NendDebuggable"
+	android:value="true" />
+```
+
+#### Tapjoy
+
+```xml
 <activity
 	android:name="com.tapjoy.TJAdUnitActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
@@ -184,8 +213,29 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.Translucent.NoTitleBar"
 	android:hardwareAccelerated="true" />
+```
 
-<!-- Mintegral -->
+#### UnityAds
+
+特に追加するpermissionはありません。
+
+#### Mintegral
+
+```xml
+<!--Required Permission-->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!-- Required for the Mintegral SDK in China -->
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+<!--Optional Permission-->
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+```xml
 <activity
 	android:name="com.mintegral.msdk.activity.MTGCommonActivity"
 	android:configChanges="keyboard|orientation"
@@ -194,6 +244,12 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:theme="@android:style/Theme.Translucent.NoTitleBar"
 	>
 </activity>
+<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
+	<intent-filter>
+		<action android:name="android.intent.action.PACKAGE_ADDED" />
+		<data android:scheme="package" />
+	</intent-filter>
+</receiver>
 <activity
 	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
@@ -203,8 +259,10 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 		<action android:name="com.mintegral.msdk.download.action" />
 	</intent-filter>
 </service>
+```
 
-<!-- MoPub -->
+#### MoPub
+```xml
 <activity
 	android:name="com.mopub.common.MoPubBrowser"
 	android:configChanges="keyboardHidden|orientation|screenSize" />
@@ -216,6 +274,7 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:configChanges="keyboardHidden|orientation|screenSize" />
 
 ```
+*revised on 2018-11-07 v3.0.6*
 
 ## 10. 広告表示を実装する
 
@@ -231,7 +290,7 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 	private const string placementID = "*****";
 #endif
 
-	void Start() 
+	void Start()
 	{
 		// ~~~ VAMP初期化 ~~~
 		// trueを指定すると収益が発生しないテスト広告が配信されるようになります。
@@ -309,6 +368,9 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 }
 ~~~
 
-## 11. FAQ
+## 11. 既知の不具合
+- MintegralではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegralを使用する場合にはtargetSdkVersionを28以下でビルドすることを推奨します。
+
+## 12. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
