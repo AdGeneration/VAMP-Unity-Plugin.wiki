@@ -1,4 +1,4 @@
-Version： v3.0.6
+Version： v3.1.0
 
 対応OS： Android4.4以降、iOS9.0以降
 
@@ -18,13 +18,14 @@ Version： v3.0.6
         - [VAMPUnitySDK.isSupportedOSVersion](#vampunitysdkissupportedosversion)
         - [VAMPUnitySDK.setVAMPListener](#vampunitysdksetvamplistener)
         - [VAMPUnitySDK.setAdvancedListener](#vampunitysdksetadvancedlistener)
-        - [VAMPUnitySDK.initializeAdnwSDK](#vampunitysdkinitializeadnwsdk)
         - [VAMPUnitySDK.initializeAdnwSDK (deprecated)](#vampunitysdkinitializeadnwsdkdeprecated)
         - [VAMPUnitySDK.setMediationTimeout](#vampunitysdksetmediationtimeout)
         - [VAMPUnitySDK.setTargeting](#vampunitysdksettargeting)
         - [VAMPUnitySDK.getCountryCode](#vampunitysdkgetcountrycode)
         - [VAMPUnitySDK.getCountryCode (deprecated)](#vampunitysdkgetcountrycodedeprecated)
         - [VAMPUnitySDK.setUserConsent](#vampunitysdksetuserconsent)
+        - [VAMPUnitySDK.setCoppaChildDirected](#vampunitysdksetcoppachilddirected)
+        - [VAMPUnitySDK.isCoppaChildDirected](#vampunitysdkiscoppachilddirected)
         - [VAMPUnitySDK.setFrequencyCap](#vampunitysdksetfrequencycap)
         - [VAMPUnitySDK.clearFrequencyCap](#vampunitysdkclearfrequencycap)
         - [VAMPUnitySDK.isFrequencyCapped](#vampunitysdkisfrequencycapped)
@@ -275,7 +276,7 @@ public static void setAdvancedListener(IVAMPAdvancedListener listener)
 |listener|[IVAMPAdvancedListener](#vampunitysdkivampadvancedlistener-interface)リスナー|
 ***
 
-#### VAMPUnitySDK.initializeAdnwSDK
+#### VAMPUnitySDK.initializeAdnwSDK(deprecated)
 ~~~C#
 public static void initializeAdnwSDK(string placementID)
 ~~~
@@ -296,7 +297,6 @@ public static void initializeAdnwSDK(string placementID, InitializeState state, 
 
 ***
 
-#### VAMPUnitySDK.initializeAdnwSDK(deprecated)
 ~~~C#
 public static void initializeAdnwSDK(string placementID, string state, int duration)
 ~~~
@@ -386,6 +386,32 @@ public static void setUserConsent(ConsentStatus status)
 
 ***
 
+#### VAMPUnitySDK.setCoppaChildDirected
+~~~C#
+public static void setCoppaChildDirected(bool childDirected)
+~~~
+特定の年齢未満のユーザからのアクセスかどうかを設定します。  
+**YES**に設定した場合はIDFAを送りません。  
+COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
+これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
+以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
+(AdMob、FAN、AppLovin、Tapjoy)
+
+#### パラメーター
+|名前|内容|
+|---|---|
+|childDirected|特定の年齢未満のユーザかどうか|
+***
+
+#### VAMPUnitySDK.isCoppaChildDirected
+~~~C#
+public static bool isCoppaChildDirected()
+~~~
+[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値を取得します。  
+
+#### 戻り値
+[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値。
+***
 #### VAMPUnitySDK.setFrequencyCap
 ~~~C#
 public static void setFrequencyCap(string placementId, uint impressions, uint minutes)
@@ -773,7 +799,7 @@ public bool PlayerCancelable { get; set; }
 ~~~
 
 動画再生中にキャンセルが可能かどうかを設定します。  
-※この機能は一部のアドネットワークのみ有効です。
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 値
 動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
@@ -783,7 +809,7 @@ public bool PlayerCancelable { get; set; }
 public string PlayerAlertTitleText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
-※この設定は一部のアドネットワークのみ有効です。
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 値
 アラートダイアログのタイトル
@@ -794,7 +820,7 @@ public string PlayerAlertTitleText { get; set; }
 public string PlayerAlertBodyText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
-※この設定は一部のアドネットワークのみ有効です。
+※この機能はVungle、RTB/APCのみ有効
 
 #### 値
 アラートダイアログの本文
@@ -805,7 +831,7 @@ public string PlayerAlertBodyText { get; set; }
 public string PlayerAlertCloseButtonText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの終了ボタンのテキストを設定します。  
-※この設定は一部のアドネットワークのみ有効です。
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 値
 アラートダイアログの終了ボタンのテキスト
@@ -816,7 +842,7 @@ public string PlayerAlertCloseButtonText { get; set; }
 public string PlayerAlertContinueButtonText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。  
-※この設定は一部のアドネットワークのみ有効です。
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 値
 アラートダイアログの継続視聴ボタンのテキスト

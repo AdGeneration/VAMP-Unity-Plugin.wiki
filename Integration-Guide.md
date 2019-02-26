@@ -11,18 +11,18 @@ Unityでの開発に必要な環境がインストールされていることを
 ### 動作確認環境
 |             |ver.          |
 |:-----------:|:------------:|
-|Unity        |2017.2.4p1, 2018.2.7f1|
+|Unity        |2018.3.5f1|
 |Xcode        |10.1   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.0.6
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.0
 
 iOS SDK  
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.0.6
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.1.0
 
 Android SDK  
-https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.6
+https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 
 ## 2. プロジェクトにpackageをインポートする
 #### 2.1 Assets > Import Package > Custom Package を選択します。
@@ -37,8 +37,6 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.0.6
 ```
 ・Plugins
 ├ VAMPUnitySDK.cs
-├・Android
-│└AndroidManifest.xml
 └・iOS
 　└VAMPNI.mm
 ```
@@ -116,7 +114,8 @@ Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加�
 UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。
 
 ## 8. 【Android】その他のライブラリを追加する
-環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。
+環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。  
+こちらも[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)を使用して追加することも可能です。
 
 - support-annotations-x.x.x.jar
 - support-compat-x.x.x.aar
@@ -125,9 +124,9 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 - support-fragment-x.x.x.aar
 - support-media-compat-x.x.x.aar
 - support-v4-x.x.x.aar
-- cardview-v7-x.x.x.aar
 - constraint-layout-x.x.x.aar
 - ~~parcent-x.x.x.aar~~
+- recyclerview-v7-x.x.x.aar
 
 ※ x.x.xはバージョン番号  
 ※ parcentは**nend SDK 4.0.4**からは不要になりました。代わりにconstraint-layoutが必須となります  
@@ -259,6 +258,23 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 		<action android:name="com.mintegral.msdk.download.action" />
 	</intent-filter>
 </service>
+<provider
+	android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
+	android:authorities="${applicationId}.mtgFileProvider"
+	android:exported="false"
+	android:grantUriPermissions="true">
+	<meta-data
+		android:name="android.support.FILE_PROVIDER_PATHS"
+		android:resource="@xml/mtg_provider_paths"/>
+</provider>
+```
+
+mtg_provider_paths.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+	<external-path name="external_files" path="."/>
+</paths>
 ```
 
 #### MoPub
@@ -275,6 +291,31 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 
 ```
 *revised on 2018-11-07 v3.0.6*
+
+#### Vungle
+```xml
+<!--Required Permissions-->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!--Optional Permissions-->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+```xml
+ <activity
+	android:name="com.vungle.warren.ui.VungleActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:launchMode="singleTop"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+<activity
+	android:name="com.vungle.warren.ui.VungleFlexViewActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+	android:hardwareAccelerated="true"
+	android:launchMode="singleTop"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+```
 
 ## 10. 広告表示を実装する
 
@@ -369,7 +410,45 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 ~~~
 
 ## 11. 既知の不具合
-- MintegralではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegralを使用する場合にはtargetSdkVersionを28以下でビルドすることを推奨します。
+- MintegralではtargetAPILevelを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegralを使用する場合にはtargetAPILevelを27以下でビルドすることを推奨します。
+
+- VungleではtargetAPILevelを27以上にするとAndroid 8においてクラッシュする不具合が確認されております。Vungleを使用する場合にはtargetAPILevelを26以下でビルドすることを推奨します。
+
+- FANでは広告再生中に画面の向きを変更して、広告を閉じた後に画面の向きが元に戻らない不具合が確認されております。以下のような処理を追加することで回避することが可能です。
+
+```C#
+// 予めアプリの設定値を取得しておく
+private static bool autorotateToPortrait;
+private static bool autorotateToPortraitUpsideDown;
+private static bool autorotateToLandscapeLeft;
+private static bool autorotateToLandscapeRight;
+
+// アプリのorientation
+private static ScreenOrientation applicationOrientation;
+...
+
+public void VAMPDidClose(string placementId, string adnwName)
+{
+	// 動画プレーヤーやエンドカードが表示終了
+	// ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
+	Debug.LogFormat("[VAMPUnitySDK] VAMPDidClose: {0} {1}", placementId, adnwName);
+	StartCoroutine(FixScreenOrientation());
+}
+
+public IEnumerator FixScreenOrientation()
+{
+	Screen.orientation = applicationOrientation;
+
+	// orientationの設定が反映されるまで待機
+	yield return new WaitWhile(Screen.orientation != applicationOrientation);
+
+	Screen.orientation = ScreenOrientation.AutoRotation; 
+	Screen.autorotateToPortrait = autorotateToPortrait; 
+	Screen.autorotateToPortraitUpsideDown = autorotateToPortraitUpsideDown; 
+	Screen.autorotateToLandscapeLeft = autorotateToLandscapeLeft; 
+	Screen.autorotateToLandscapeRight = autorotateToLandscapeRight; 
+}
+```
 
 ## 12. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
