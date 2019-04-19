@@ -414,7 +414,7 @@ public IEnumerator FixScreenOrientation()
 	Screen.orientation = applicationOrientation;
 
 	// orientationの設定が反映されるまで待機
-	yield return new WaitWhile(Screen.orientation != applicationOrientation);
+	yield return new WaitWhile(() => Screen.orientation != applicationOrientation);
 
 	Screen.orientation = ScreenOrientation.AutoRotation; 
 	Screen.autorotateToPortrait = autorotateToPortrait; 
