@@ -12,11 +12,15 @@ Unityでの開発に必要な環境がインストールされていることを
 |             |ver.          |
 |:-----------:|:------------:|
 |Unity        |2018.3.5f1|
-|Xcode        |10.1   |
+|Xcode        |10.2   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.0
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.3
+
+※ v3.1.3からはUnityPlugin下記からSDKをダウンロードする手順は不要です。
+
+※UnityPlugin v3.1.0はiOS SDK 3.1.0、Android SDK 3.1.2、それ以前はUnityPluginのバージョンと等しいバージョンのSDKが必要となります。  
 
 iOS SDK  
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases/tag/3.1.0
@@ -47,25 +51,23 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ※ pluginsからPluginsにv3.0.6からフォルダ名を変更しました。
 
 ## 3. iOS用SDKをプロジェクトに追加する
-ダウンロードしたiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
-その他、アドネットワークのSDKも同様に配置してください。
+ダウンロードしたVAMP_Unity_vx.x.xフォルダのios/SDKフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
+その他、アドネットワークのSDKも同様に配置してください。  
+※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。
 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDK、jsをプロジェクトに追加する
-ダウンロードしたforUnity/SDK_forUnityフォルダの中に入っているVAMP-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
+ダウンロードしたandroid/SDKフォルダの中に入っているVAMP-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4_1.png" target="unity_man"><kbd><img src="images/man_4_1.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
-ダウンロードしたforUnity/assets/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
+ダウンロードしたandroid/assets/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
 
 <a href="images/man_4_2.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
-~~ダウンロードしたforUnity/assetsフォルダの中に入っているhtmlファイルをUnityプロジェクトのAndroid配下のassetsフォルダに配置してください。（assetsフォルダがない場合は作成してください。）~~  
-※v3.0.5からは不要です。
 
-<a href="images/man_4_3.png" target="unity_man"><kbd><img src="images/man_4_3.png" width="480" alt="Androidのhtmlインポート"></kbd></a>  
-ダウンロードしたforUnity/resフォルダの中に入っているファイルをUnityプロジェクトのAndroid配下のresフォルダに配置してください。（resフォルダがない場合は作成してください。）
+ダウンロードしたandroid/resフォルダの中に入っているファイルをUnityプロジェクトのAndroid配下のresフォルダに配置してください。（resフォルダがない場合は作成してください。）
 
-<a href="images/man_4_4.png" target="unity_man"><kbd><img src="images/man_4_4.png" width="480" alt="Androidのresインポート"></kbd></a>  
+<a href="images/man_4_3.png" target="unity_man"><kbd><img src="images/man_4_3.png" width="480" alt="Androidのresインポート"></kbd></a>  
 
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
@@ -106,7 +108,16 @@ iOSアプリでは、Xcodeにて以下の設定が必要です。
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
 
-※MoPubはXcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。
+※MoPubはXcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。  
+
+AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
+```xml
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-3940256099942544~1458002511</string>
+```
+※上記のIDはTest IDなので実際のapp IDを使用してください。
+もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
+"The Google Mobile Ads SDK was initialized incorrectly."
 
 ## 7. 【Android】Google Play Servicesを設定する
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。  
@@ -186,7 +197,6 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 新たに追加するpermissionはありません。
 
 #### nend
-
 ```xml
 <meta-data
 	android:name="NendDebuggable"
@@ -237,47 +247,10 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 
 ```xml
 <activity
-	android:name="com.mintegral.msdk.activity.MTGCommonActivity"
-	android:configChanges="keyboard|orientation"
-	android:screenOrientation="portrait"
-	android:exported="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar"
-	>
-</activity>
-<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
-	<intent-filter>
-		<action android:name="android.intent.action.PACKAGE_ADDED" />
-		<data android:scheme="package" />
-	</intent-filter>
-</receiver>
-<activity
 	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-<service android:name="com.mintegral.msdk.shell.MTGService" >
-	<intent-filter>
-		<action android:name="com.mintegral.msdk.download.action" />
-	</intent-filter>
-</service>
-<provider
-	android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
-	android:authorities="${applicationId}.mtgFileProvider"
-	android:exported="false"
-	android:grantUriPermissions="true">
-	<meta-data
-		android:name="android.support.FILE_PROVIDER_PATHS"
-		android:resource="@xml/mtg_provider_paths"/>
-</provider>
 ```
-
-mtg_provider_paths.xml
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<paths xmlns:android="http://schemas.android.com/apk/res/android">
-	<external-path name="external_files" path="."/>
-</paths>
-```
-
 #### MoPub
 ```xml
 <activity
