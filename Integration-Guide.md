@@ -6,7 +6,7 @@ Unityでの開発に必要な環境がインストールされていることを
 |platform|version|
 |---|---|
 |iOS|9.0+|
-|Android|4.4+|
+|Android|4.1+|
 
 ### 動作確認環境
 |             |ver.          |
@@ -102,14 +102,17 @@ MapKit.framework
 MobileCoreServices.framework  
 PassKit.framework  
 libc++.tbd  
+libresolv.9.tbd
 
 ## 6. 【iOS】Xcodeプロジェクトに設定を追加する
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
 
-※MoPubはXcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。  
+### MoPubの設定
+XcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。  
 
+### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
 ```xml
 <key>GADApplicationIdentifier</key>
@@ -118,6 +121,18 @@ AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があり�
 ※上記のIDはTest IDなので実際のapp IDを使用してください。
 もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
 "The Google Mobile Ads SDK was initialized incorrectly."
+
+### TikTok Audience Networkの設定
+プロジェクトplistファイルでApp Transport Security Settingsを追加するには、まず左側の展開矢印をクリックし、さらに右側のプラスマークをクリックすると、自動的にAllow Arbitrary Loadsオプションが追加され、値がYESに変更されます。  
+TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、広告主のクリエイティブが非HTTPSの場合もあります。
+
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+<key>NSAllowsArbitraryLoads</key>
+<true/>
+</dict>
+```
 
 ## 7. 【Android】Google Play Servicesを設定する
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。  

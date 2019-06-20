@@ -1,4 +1,4 @@
-Version： v3.1.3
+Version： v3.1.4
 
 対応OS： Android4.4以降、iOS9.0以降
 
@@ -139,7 +139,7 @@ public static void setDebugMode(bool debugMode)
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
 対象（Android）: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral  
-対象（iOS）: RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy
+対象（iOS）: RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、TikTok
 デフォルト（設定していない場合）はfalseです。
 
 ##### パラメーター
