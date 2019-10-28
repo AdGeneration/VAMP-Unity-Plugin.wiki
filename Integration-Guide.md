@@ -11,8 +11,8 @@ Unityでの開発に必要な環境がインストールされていることを
 ### 動作確認環境
 |             |ver.          |
 |:-----------:|:------------:|
-|Unity        |2018.3.5f1|
-|Xcode        |10.2   |
+|Unity        |2019.2.2f1|
+|Xcode        |10.3   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
@@ -141,18 +141,14 @@ UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://g
 
 ## 8. 【Android】その他のライブラリを追加する
 環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。  
-こちらも[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)を使用して追加することも可能です。
-
-- support-annotations-x.x.x.jar
-- support-compat-x.x.x.aar
-- support-core-ui-x.x.x.aar
-- support-core-utils-x.x.x.aar
-- support-fragment-x.x.x.aar
-- support-media-compat-x.x.x.aar
-- support-v4-x.x.x.aar
-- constraint-layout-x.x.x.aar
-- ~~parcent-x.x.x.aar~~
-- recyclerview-v7-x.x.x.aar
+こちらも[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)を使用して追加することも可能です。  
+必要なライブラリについては[こちら](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#2-%E6%8E%A5%E7%B6%9A%E5%85%88%E3%82%A2%E3%83%89%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AFsdk%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)も併せてご確認ください。
+- com.google.android.gms:play-services-ads:[Version]
+- com.google.android.gms:play-services-base:[Version]
+- com.google.android.gms:play-services-ads-identifier:[Version]
+- androidx.constraintlayout:constraintlayout:[Version]
+- androidx.legacy:legacy-support-v4:[Version]
+- androidx.annotation:annotation:[Version]
 
 ※ x.x.xはバージョン番号  
 ※ parcentは**nend SDK 4.0.4**からは不要になりました。代わりにconstraint-layoutが必須となります  
@@ -438,6 +434,10 @@ public IEnumerator FixScreenOrientation()
 	Screen.autorotateToLandscapeRight = autorotateToLandscapeRight; 
 }
 ```
+
+## 12. 注意事項
+[Androidの注意事項](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#9-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
+[iOSの注意事項](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#8-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
 
 ## 12. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
