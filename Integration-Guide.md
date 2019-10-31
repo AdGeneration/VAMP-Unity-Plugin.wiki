@@ -1,4 +1,5 @@
 # Unity Plugin 実装マニュアル / 動画リワード広告（VAMP）
+
 ## はじめに
 Unityでの開発に必要な環境がインストールされていることを前提としています。  
 
@@ -59,7 +60,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ※ ファイルは最新版のみ置いてください。  
 
 ## 4. Android用SDK、jsをプロジェクトに追加する
-ダウンロードしたandroid/SDKフォルダの中に入っているVAMP-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
+ダウンロードしたandroid/SDKフォルダの中に入っているVAMP-vx.x.x.aar、vamp-unity-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4_1.png" target="unity_man"><kbd><img src="images/man_4_1.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 ダウンロードしたandroid/assets/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
 
@@ -302,7 +303,22 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 ```
 
-## 10. 広告表示を実装する
+## 10. proguardの設定
+SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加してください。  
+
+難読化後の表示確認も必ず行ってください。  
+
+### AdGeneration(VAMP)
+
+```
+-keep class jp.supership.vamp.** { *; }
+-keep class jp.supership.vamp.unity.** { *; }
+```
+
+VAMP以外のアドネットワークの設定に関しては、[こちら](#https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#6-proguard%E3%81%AE%E8%A8%AD%E5%AE%9A)を参照してください。
+
+
+## 11. 広告表示を実装する
 
 ### 実装例
 ~~~cs
@@ -394,7 +410,7 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 }
 ~~~
 
-## 11. 既知の不具合
+## 12. 既知の不具合
 - MintegralではtargetAPILevelを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegralを使用する場合にはtargetAPILevelを27以下でビルドすることを推奨します。
 
 - VungleではtargetAPILevelを27以上にするとAndroid 8においてクラッシュする不具合が確認されております。Vungleを使用する場合にはtargetAPILevelを26以下でビルドすることを推奨します。
@@ -435,10 +451,10 @@ public IEnumerator FixScreenOrientation()
 }
 ```
 
-## 12. 注意事項
+## 13. 注意事項
 [Androidの注意事項](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#9-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
 [iOSの注意事項](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#8-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
 
-## 12. FAQ
+## 14. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
