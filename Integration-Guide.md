@@ -17,7 +17,7 @@ Unityでの開発に必要な環境がインストールされていることを
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.3
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.5
 
 ※ v3.1.3からはUnityPlugin下記からSDKをダウンロードする手順は不要です。
 
@@ -315,7 +315,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class jp.supership.vamp.unity.** { *; }
 ```
 
-VAMP以外のアドネットワークの設定に関しては、[こちら](#https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#6-proguard%E3%81%AE%E8%A8%AD%E5%AE%9A)を参照してください。
+VAMP以外のアドネットワークの設定に関しては、[こちら](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#6-proguard%E3%81%AE%E8%A8%AD%E5%AE%9A)を参照してください。
 
 
 ## 11. 広告表示を実装する
