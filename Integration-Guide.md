@@ -12,8 +12,8 @@ Unityでの開発に必要な環境がインストールされていることを
 ### 動作確認環境
 |             |ver.          |
 |:-----------:|:------------:|
-|Unity        |2019.2.2f1|
-|Xcode        |10.3   |
+|Unity        |2018.4.13f1|
+|Xcode        |11.3   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
@@ -189,20 +189,11 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-```xml
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
-	android:configChanges="orientation|screenSize" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
-	android:configChanges="orientation|screenSize" />
-```
+*revised on 2019-12-12 v3.1.7*
 
 #### FAN
-```xml
-<activity
-	android:name="com.facebook.ads.AudienceNetworkActivity"
-	android:hardwareAccelerated="true"
-	android:configChanges="keyboardHidden|orientation|screenSize"/>
-```
+新たに追加するpermissionはありません。
+*revised on 2019-12-12 v3.1.7*
 
 #### maio
 
@@ -264,19 +255,8 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
 ```
 #### MoPub
-```xml
-<activity
-	android:name="com.mopub.common.MoPubBrowser"
-	android:configChanges="keyboardHidden|orientation|screenSize" />
-<activity
-	android:name="com.mopub.mobileads.RewardedMraidActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize" />
-<activity
-	android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize" />
-
-```
-*revised on 2018-11-07 v3.0.6*
+Plugin内で定義があるので新たに追加するpermissionはありません。
+*revised on 2019-12-12 v3.1.7*
 
 #### Vungle
 ```xml

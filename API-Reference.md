@@ -1,4 +1,4 @@
-Version： v3.1.5
+Version： v3.1.7
 
 対応OS： Android4.1以降、iOS9.0以降
 
@@ -18,7 +18,8 @@ Version： v3.1.5
         - [VAMPUnitySDK.setAdvancedListener](#vampunitysdksetadvancedlistener)
         - [VAMPUnitySDK.setMediationTimeout](#vampunitysdksetmediationtimeout)
         - [VAMPUnitySDK.setTargeting](#vampunitysdksettargeting)
-        - [VAMPUnitySDK.getCountryCode](#vampunitysdkgetcountrycode)
+        - [VAMPUnitySDK.getCountryCode (deprecated)](#vampunitysdkgetcountrycodedeprecated)
+        - [VAMPUnitySDK.getLocation](#vampunitysdkgetlocation)
         - [VAMPUnitySDK.setUserConsent](#vampunitysdksetuserconsent)
         - [VAMPUnitySDK.setCoppaChildDirected (deprecated)](#vampunitysdksetcoppachilddirecteddeprecated)
         - [VAMPUnitySDK.isCoppaChildDirected (deprecated)](#vampunitysdkiscoppachilddirecteddeprecated)
@@ -44,12 +45,14 @@ Version： v3.1.5
     - Delegates
         - [VAMPUnitySDK.GetCountryCodeCallback](#vampunitysdkgetcountrycodecallback)
         - [VAMPUnitySDK.IsEUAccessCallback](#vampunitysdkiseuaccesscallback)
+        - [VAMPUnitySDK.GetLocationCallback](#vampunitysdkgetlocationcallback)
     - Interfaces
         - [VAMPUnitySDK.IVAMPListener Interface](#vampunitysdkivamplistener-interface)
             - Methods
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidReceive](#vampunitysdkivamplistenervampdidreceive)
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidFailToLoad](#vampunitysdkivamplistenervampdidfailtoload)
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidFailToShow](#vampunitysdkivamplistenervampdidfailtoshow)
+                - [VAMPUnitySDK.IVAMPListener.VAMPDidOpen](#vampunitysdkivamplistenervampdidopen)
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidComplete](#vampunitysdkivamplistenervampdidcomplete)
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidClose](#vampunitysdkivamplistenervampdidclose)
                 - [VAMPUnitySDK.IVAMPListener.VAMPDidExpired](#vampunitysdkivamplistenervampdidexpired)
@@ -88,6 +91,10 @@ Version： v3.1.5
         - [VAMPUnitySDK.MessageUtil Class](#vampunitysdkmessageutil-class)
             - Methods
                 - [VAMPUnitySDK.MessageUtil.ParseMessage](#vampunitysdkmessageutilparsemessage)
+        - [VAMPUnitySDK.VAMPLocation Class](#vampunitysdkgetlocation-class)
+            - Properties
+                - [VAMPUnitySDK.VAMPLocation.CountryCode](#vampunitysdkvamplocationcountrycode)
+                - [VAMPUnitySDK.VAMPLocation.Region](#vampunitysdkvamplocationregion)
 ## VAMPUnitySDK class
 
 ### VAMPUnitySDK Methods
@@ -170,7 +177,7 @@ IPを元に以下の国からのアクセスかを判定します。
 ##### パラメーター
 |名前|内容|
 |---|---|
-|callback|isEUAccessの結果を受け取るためのコールバック([IsEUAccessCallback](#vampunitysdkiseuaccesscallback))|
+|callback|isEUAccessの結果を受け取るためのコールバック([IsEUAccessCallback](#vampunitysdkiseuaccesscallback)) |
 
 ***
 
@@ -267,18 +274,34 @@ VAMPUnitySDK.setTargeting(targeting);
 ~~~
 ***
 
-#### VAMPUnitySDK.getCountryCode
+#### VAMPUnitySDK.getCountryCode(deprecated)
 ~~~C#
 public static void getCountryCode(GetCountryCodeCallback callback)
 ~~~
-２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）を取得します。  
+２文字の国コード (JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)) を取得します。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
-[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
+※ v3.1.7からは非推奨です
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|callback|VAMPからgetCountryCodeの結果を受け取るためのcallback([GetCountryCodeCallback](#vampunitysdkgetcountrycodecallback))コールバック|
+|callback|VAMPからgetCountryCodeの結果を受け取るためのcallback([GetCountryCodeCallback](#vampunitysdkgetcountrycodecallback)) コールバック|
+***
+
+#### VAMPUnitySDK.getLocation
+~~~C#
+public static void getLocation(GetLocationCallback callback)
+~~~
+２文字の国コード (JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)) や地域コードを取得します。   
+取得できる情報の詳細については[VAMPLocation](#vampunitysdkvamplocation-class)を参照してください。  
+
+※ add on v3.1.7
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|callback|[GetLocationCallback](#vampunitysdkgetlocationcallback)コールバック|
 ***
 
 #### VAMPUnitySDK.setUserConsent
@@ -290,7 +313,7 @@ public static void setUserConsent(ConsentStatus status)
 ##### パラメーター
 |名前|内容|
 |---|---|
-|status|ユーザ同意ステータス([ConsentStatus](#vampunitysdkconsentstatus))|
+|status|ユーザ同意ステータス([ConsentStatus](#vampunitysdkconsentstatus)) |
 
 ***
 
@@ -532,7 +555,7 @@ public delegate void GetCountryCodeCallback(string countryCode)
 ##### パラメーター
 |名前|内容|
 |---|---|
-|countryCode|２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）|
+|countryCode|２文字の国コード（ JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1) ）|
 ***
 
 #### VAMPUnitySDK.IsEUAccessCallback
@@ -545,6 +568,18 @@ public delegate void IsEUAccessCallback(bool access)
 |名前|内容|
 |---|---|
 |access|EU圏からのアクセスかどうか|
+***
+
+#### VAMPUnitySDK.GetLocationCallback
+~~~C#
+public delegate void GetLocationCallback(VAMPLocation location)
+~~~
+[getLocation](#vampunitysdkgetlocation)の通知を受け取るためのデリゲートです。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|location|[VAMPLocation](#vampunitysdkvamplocation-class) オブジェクト|
 ***
 
 ### VAMPUnitySDK Interfaces
@@ -684,13 +719,13 @@ void VAMPLoadResult(string placementId, bool success, string adnwName, string me
 public Gender Gender { get; set; }
 ~~~
 
-性別([Gender](#vampunitysdkgender))を設定します。
+性別([Gender](#vampunitysdkgender)) を設定します。
 ***
 #### VAMPUnitySDK.Targeting.Birthday
 ~~~C#
 public Birthday Birthday { get; set; }
 ~~~
-誕生日([Birthday](#vampunitysdkbirthday-class))を設定します。
+誕生日([Birthday](#vampunitysdkbirthday-class)) を設定します。
 ***
 
 ## VAMPUnitySDK.Birthday Class
@@ -876,4 +911,37 @@ VAMPからの通知をSendMessageにより取得した場合はこのメソッ�
 
 ##### 戻り値
 パースした文字列の配列
+***
+
+### VAMPUnitySDK.VAMPLocation Class
+### Properties
+#### VAMPUnitySDK.VAMPLocation.CountryCode
+~~~C#
+public string CountryCode { get; }
+~~~
+国コード  
+2文字の国コード(JP,USなど)を取得します。  
+
+IPから国を判別できなかった、リクエストがタイムアウトしたなど、
+正常に値が返せない場合は"99"が返却されます。  
+
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
+
+##### 戻り値
+国コード
+***
+
+#### VAMPUnitySDK.VAMPLocation.region
+~~~C#
+public string Region { get; }
+~~~
+地域コード  
+  
+地域コードはISO_3166-2に準拠したコードを返します。  
+[ISO_3166-2(JP)](https://en.wikipedia.org/wiki/ISO_3166-2:JP)  
+[ISO_3166-2(US)](https://en.wikipedia.org/wiki/ISO_3166-2:US)  
+
+リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。
+#### 戻り値
+地域コード
 ***
