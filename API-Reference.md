@@ -119,8 +119,8 @@ public static void setTestMode(bool testMode)
 **true**を指定すると収益が発生しないテスト広告が配信されます。    
 ストアに申請する場合は**コメントアウト**か**false**に設定してください。    
 各アドネットワークのテストモードと連動します。  
-対象（Android）: AdMob、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral  
-対象（iOS）: AdMob、AppLovin、FAN、maio、nend、UnityAds、Mintegral  
+対象（Android）: AdMob、maio、nend（manifestに記載が必要）、UnityAds、Mintegral  
+対象（iOS）: AdMob、FAN、maio、nend、UnityAds、Mintegral  
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 
 ##### パラメーター
