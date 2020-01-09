@@ -632,6 +632,22 @@ void VAMPDidFailToShow(VAMPError error, string placementId)
 
 ***
 
+#### VAMPUnitySDK.IVAMPListener.VAMPDidOpen
+~~~C#
+void VAMPDidOpen(string placementId, string adnwName)
+~~~
+広告が表示されると通知されます。  
+アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
+アドネットワークによって発生タイミングが異なります。  
+※ added on v3.1.7
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
+***
+
 #### VAMPUnitySDK.IVAMPListener.VAMPDidComplete
 ~~~C#
 void VAMPDidComplete(string placementId, string adnwName)
@@ -651,7 +667,7 @@ void VAMPDidComplete(string placementId, string adnwName)
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidClose
 ~~~C#
-void VAMPDidClose(string placementId, string adnwName)
+void VAMPDidClose(string placementId, string adnwName, bool adClicked)
 ~~~
 広告が閉じられた時に通知されます。
 ユーザキャンセルなども含まれるため、インセンティブ付与は[VAMPDidComplete](#vampunitysdkivamplistenervampdidcomplete)で判定してください。
@@ -661,6 +677,7 @@ void VAMPDidClose(string placementId, string adnwName)
 |---|---|
 |placementId|広告枠ID|
 |adnwName|アドネットワーク名|
+|adClicked|広告がクリックされたかどうか|
 
 ***
 
