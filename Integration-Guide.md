@@ -17,7 +17,7 @@ Unityでの開発に必要な環境がインストールされていることを
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.5
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.1.7
 
 ※ v3.1.3からはUnityPlugin下記からSDKをダウンロードする手順は不要です。
 
@@ -354,13 +354,19 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 		Debug.LogFormat("[VAMPUnitySDK] VAMPDidFailToShow: {0} {1}", error, placementId);
 	}
 
+	public void VAMPDidOpen(string placementId, string adnwName)
+	{
+		// 動画表示開始
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidOpen: {0} {1}", placementId, adnwName);
+	}
+
 	public void VAMPDidComplete(string placementId, string adnwName)
 	{
 		// 動画再生正常終了（インセンティブ付与可能）
 		Debug.LogFormat("[VAMPUnitySDK] VAMPDidComplete: {0} {1}", placementId, adnwName);
 	}
 
-	public void VAMPDidClose(string placementId, string adnwName)
+	public void VAMPDidClose(string placementId, string adnwName, bool adClicked)
 	{
 		// 動画プレーヤーやエンドカードが表示終了
 		// ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
@@ -408,7 +414,7 @@ private static bool autorotateToLandscapeRight;
 private static ScreenOrientation applicationOrientation;
 ...
 
-public void VAMPDidClose(string placementId, string adnwName)
+public void VAMPDidClose(string placementId, string adnwName, bool adClicked)
 {
 	// 動画プレーヤーやエンドカードが表示終了
 	// ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
