@@ -59,16 +59,9 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
 
-## 4. Android用SDK、jsをプロジェクトに追加する
+## 4. Android用SDKをプロジェクトに追加する
 ダウンロードしたandroid/SDKフォルダの中に入っているVAMP-vx.x.x.aar、vamp-unity-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
 <a href="images/man_4_1.png" target="unity_man"><kbd><img src="images/man_4_1.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
-ダウンロードしたandroid/assets/jsフォルダの中に入っているjsファイルをUnityプロジェクトのAndroid配下のassets/jsフォルダに配置してください。（assets/jsフォルダがない場合は作成してください。）
-
-<a href="images/man_4_2.png" target="unity_man"><kbd><img src="images/man_4_2.png" width="480" alt="Androidのjsインポート"></kbd></a>  
-
-ダウンロードしたandroid/resフォルダの中に入っているファイルをUnityプロジェクトのAndroid配下のresフォルダに配置してください。（resフォルダがない場合は作成してください。）
-
-<a href="images/man_4_3.png" target="unity_man"><kbd><img src="images/man_4_3.png" width="480" alt="Androidのresインポート"></kbd></a>  
 
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
 ※ ファイルは最新版のみ置いてください。  
@@ -109,9 +102,6 @@ libresolv.9.tbd
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
-
-### MoPubの設定
-XcodeのEmbedded BinariesにMoPubSDKFramework.framewrokを追加する必要があります。  
 
 ### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
@@ -231,57 +221,6 @@ Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに
 
 特に追加するpermissionはありません。
 
-#### Mintegral
-
-```xml
-<!--Required Permission-->
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-<!-- Required for the Mintegral SDK in China -->
-<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-
-<!--Optional Permission-->
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-```
-
-```xml
-<activity
-	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-```
-#### MoPub
-Plugin内で定義があるので新たに追加するpermissionはありません。
-*revised on 2019-12-12 v3.1.7*
-
-#### Vungle
-```xml
-<!--Required Permissions-->
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<!--Optional Permissions-->
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-```
-
-```xml
- <activity
-	android:name="com.vungle.warren.ui.VungleActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-	android:launchMode="singleTop"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-<activity
-	android:name="com.vungle.warren.ui.VungleFlexViewActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-	android:hardwareAccelerated="true"
-	android:launchMode="singleTop"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-```
 
 ## 10. proguardの設定
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加してください。  
@@ -334,43 +273,43 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 	}
 
 	// IVAMPListener
-	public void VAMPDidReceive(string placementId, string adnwName)
+	public void VAMPDidReceive(VAMPUnitySDK.VAMPAd ad)
 	{
 		// 広告表示の準備完了
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidReceive: {0} {1}", placementId, adnwName);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidReceive: placementId={0} adnwName={1} seqId={2}", ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 		// 広告表示
 		VAMPUnitySDK.show();
 	}
 
-	public void VAMPDidFailToLoad(VAMPUnitySDK.VAMPError error, string placementId)
+	public void VAMPDidFailToLoad(VAMPUnitySDK.VAMPAd ad, VAMPUnitySDK.VAMPError error)
 	{
 		// 広告準備に失敗
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidFailToLoad: {0} {1}", error, placementId);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidFailToLoad: error={0}, placementId={1}, adnwName={2}, seqId={3})", error, ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 	}
 
-	public void VAMPDidFailToShow(VAMPUnitySDK.VAMPError error, string placementId)
+	public void VAMPDidFailToShow(VAMPUnitySDK.VAMPAd ad, VAMPUnitySDK.VAMPError error)
 	{
 		// 動画の表示に失敗
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidFailToShow: {0} {1}", error, placementId);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidFailToShow: error={0}, placemnetId={1}, adnwName={2}, seqId={3})", error, ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 	}
 
-	public void VAMPDidOpen(string placementId, string adnwName)
+	public void VAMPDidOpen(VAMPUnitySDK.VAMPAd ad)
 	{
 		// 動画表示開始
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidOpen: {0} {1}", placementId, adnwName);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidOpen: placementId={0}, adnwName={1}, seqId={2})", ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 	}
 
-	public void VAMPDidComplete(string placementId, string adnwName)
+	public void VAMPDidComplete(VAMPUnitySDK.VAMPAd ad)
 	{
 		// 動画再生正常終了（インセンティブ付与可能）
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidComplete: {0} {1}", placementId, adnwName);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidComplete: placementId={0}, adnwName={1}, seqId={2})", ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 	}
 
-	public void VAMPDidClose(string placementId, string adnwName, bool adClicked)
+	public void VAMPDidClose(VAMPUnitySDK.VAMPAd ad, bool adClicked)
 	{
 		// 動画プレーヤーやエンドカードが表示終了
 		// ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
-		Debug.LogFormat("[VAMPUnitySDK] VAMPDidClose: {0} {1}", placementId, adnwName);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPDidClose: placementId={0}, adnwName={1}, seqId={2} adClicked={3}", ad.PlacementId, ad.AdNetworkName, ad.SeqId, adClicked);
 	}
 
 	public void VAMPDidExpired(string placementId)
@@ -381,26 +320,23 @@ public class SDKTest : MonoBehaviour, VAMPUnitySDK.IVAMPListener, VAMPUnitySDK.I
 	}
 
 	// IVAMPAdvancedListener
-	public void VAMPLoadStart(string placementId, string adnwName)
+	public void VAMPLoadStart(VAMPUnitySDK.VAMPAd ad)
 	{
 		// 優先順位順にアドネットワークごとの広告取得を開始
-		Debug.LogFormat("[VAMPUnitySDK] VAMPLoadStart: {0} {1}", placementId, adnwName);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPLoadStart: placementId={0}, adnwName={1}, seqId={2})", ad.PlacementId, ad.AdNetworkName, ad.SeqId);
 	}
 
-	public void VAMPLoadResult(string placementId, bool success, string adnwName, string message)
+	public void VAMPLoadResult(VAMPUnitySDK.VAMPAd ad, bool success, string message)
 	{
 		// アドネットワークごとの広告取得結果
-		Debug.LogFormat("[VAMPUnitySDK] VAMPLoadResult: {0} {1} {2} {3}", placementId, success, adnwName, message);
+		Debug.LogFormat("[VAMPUnitySDK] VAMPLoadResult: placementId={0}, adnwName={1}, seqId={2}, success={3}, message={4})",
+                ad.PlacementId, ad.AdNetworkName, ad.SeqId, success, message);
 	}
 
 }
 ~~~
 
 ## 12. 既知の不具合
-- MintegralではtargetAPILevelを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegralを使用する場合にはtargetAPILevelを27以下でビルドすることを推奨します。
-
-- VungleではtargetAPILevelを27以上にするとAndroid 8においてクラッシュする不具合が確認されております。Vungleを使用する場合にはtargetAPILevelを26以下でビルドすることを推奨します。
-
 - FANでは広告再生中に画面の向きを変更して、広告を閉じた後に画面の向きが元に戻らない不具合が確認されております。以下のような処理を追加することで回避することが可能です。
 
 ```C#
@@ -414,11 +350,9 @@ private static bool autorotateToLandscapeRight;
 private static ScreenOrientation applicationOrientation;
 ...
 
-public void VAMPDidClose(string placementId, string adnwName, bool adClicked)
+ublic void VAMPDidClose(VAMPUnitySDK.VAMPAd ad, bool adClicked)
 {
 	// 動画プレーヤーやエンドカードが表示終了
-	// ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
-	Debug.LogFormat("[VAMPUnitySDK] VAMPDidClose: {0} {1}", placementId, adnwName);
 	StartCoroutine(FixScreenOrientation());
 }
 

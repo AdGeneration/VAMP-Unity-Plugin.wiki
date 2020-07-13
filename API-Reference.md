@@ -1,4 +1,4 @@
-Version： v3.1.7
+Version： v3.2.2
 
 対応OS： Android4.1以降、iOS9.0以降
 
@@ -18,11 +18,8 @@ Version： v3.1.7
         - [VAMPUnitySDK.setAdvancedListener](#vampunitysdksetadvancedlistener)
         - [VAMPUnitySDK.setMediationTimeout](#vampunitysdksetmediationtimeout)
         - [VAMPUnitySDK.setTargeting](#vampunitysdksettargeting)
-        - [VAMPUnitySDK.getCountryCode (deprecated)](#vampunitysdkgetcountrycodedeprecated)
         - [VAMPUnitySDK.getLocation](#vampunitysdkgetlocation)
         - [VAMPUnitySDK.setUserConsent](#vampunitysdksetuserconsent)
-        - [VAMPUnitySDK.setCoppaChildDirected (deprecated)](#vampunitysdksetcoppachilddirecteddeprecated)
-        - [VAMPUnitySDK.isCoppaChildDirected (deprecated)](#vampunitysdkiscoppachilddirecteddeprecated)
         - [VAMPUnitySDK.setChildDirected](#vampunitysdksetchilddirected)
         - [VAMPUnitySDK.isChildDirected](#vampunitysdkischilddirected)
         - [VAMPUnitySDK.setUnderAgeOfConsent](#vampunitysdksetunderageofconsent)
@@ -32,6 +29,7 @@ Version： v3.1.7
         - [VAMPUnitySDK.getFrequencyCappedStatus](#vampunitysdkgetfrequencycappedstatus)
         - [VAMPUnitySDK.resetFrequencyCap](#vampunitysdkresetfrequencycap)
         - [VAMPUnitySDK.resetFrequencyCapAll](#vampunitysdkresetfrequencycapall)
+        - [VAMPUnitySDK.setRewardKey](#vampunitysdksetrewardkey)
         - [VAMPUnitySDK.load](#vampunitysdkload)
         - [VAMPUnitySDK.preload](#vampunitysdkpreload)
         - [VAMPUnitySDK.isReady](#vampunitysdkisready)
@@ -43,7 +41,6 @@ Version： v3.1.7
         - [VAMPUnitySDK.UnderAgeOfConsent](#vampunitysdkunderageofconsent)
         - [VAMPUnitySDK.Gender](#vampunitysdkgender)
     - Delegates
-        - [VAMPUnitySDK.GetCountryCodeCallback](#vampunitysdkgetcountrycodecallback)
         - [VAMPUnitySDK.IsEUAccessCallback](#vampunitysdkiseuaccesscallback)
         - [VAMPUnitySDK.GetLocationCallback](#vampunitysdkgetlocationcallback)
     - Interfaces
@@ -95,6 +92,11 @@ Version： v3.1.7
             - Properties
                 - [VAMPUnitySDK.VAMPLocation.CountryCode](#vampunitysdkvamplocationcountrycode)
                 - [VAMPUnitySDK.VAMPLocation.Region](#vampunitysdkvamplocationregion)
+        - [VAMPUnitySDK.VAMPAd Class](#vampunitysdkvampad-class)
+            - Properties
+                - [VAMPUnitySDK.VAMPAd.AdNetworkName](#vampunitysdkvampadadnetworkname)
+                - [VAMPUnitySDK.VAMPAd.PlacementId](#vampunitysdkvampadplacementid)
+                - [VAMPUnitySDK.VAMPAd.SeqId](#vampunitysdkvampadseqid)
 ## VAMPUnitySDK class
 
 ### VAMPUnitySDK Methods
@@ -119,8 +121,8 @@ public static void setTestMode(bool testMode)
 **true**を指定すると収益が発生しないテスト広告が配信されます。    
 ストアに申請する場合は**コメントアウト**か**false**に設定してください。    
 各アドネットワークのテストモードと連動します。  
-対象（Android）: AdMob、maio、nend（manifestに記載が必要）、UnityAds、Mintegral  
-対象（iOS）: AdMob、FAN、maio、nend、UnityAds、Mintegral  
+対象（Android）: AdMob、maio、nend（manifestに記載が必要）、UnityAds  
+対象（iOS）: AdMob、FAN、maio、nend、UnityAds  
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 
 ##### パラメーター
@@ -145,8 +147,8 @@ public static void setDebugMode(bool debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
-対象（Android）: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral  
-対象（iOS）: RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、TikTok
+対象（Android）: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds  
+対象（iOS）: RTB、AppLovin、FAN、nend、UnityAds、Tapjoy、TikTok
 デフォルト（設定していない場合）はfalseです。
 
 ##### パラメーター
@@ -253,7 +255,7 @@ public static void setMediationTimeout(int timeout)
 public static void setTargeting(Targeting targeting)
 ~~~
 アドネットワークSDKのユーザー属性ターゲティングを設定します。    
-対応アドネットワーク：AdMob（Androidのみ）、nend（v4.0.3以降）、Mintegral
+対応アドネットワーク：AdMob（Androidのみ）、nend（v4.0.3以降）
 
 ##### パラメーター
 |名前|内容|
@@ -272,21 +274,6 @@ targeting.Birthday = new VAMPUnitySDK.Birthday(1980, 2, 20);
 
 VAMPUnitySDK.setTargeting(targeting);
 ~~~
-***
-
-#### VAMPUnitySDK.getCountryCode(deprecated)
-~~~C#
-public static void getCountryCode(GetCountryCodeCallback callback)
-~~~
-２文字の国コード (JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)) を取得します。  
-IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
-[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
-※ v3.1.7からは非推奨です
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|callback|VAMPからgetCountryCodeの結果を受け取るためのcallback([GetCountryCodeCallback](#vampunitysdkgetcountrycodecallback)) コールバック|
 ***
 
 #### VAMPUnitySDK.getLocation
@@ -315,33 +302,6 @@ public static void setUserConsent(ConsentStatus status)
 |---|---|
 |status|ユーザ同意ステータス([ConsentStatus](#vampunitysdkconsentstatus)) |
 
-***
-
-#### VAMPUnitySDK.setCoppaChildDirected(deprecated)
-~~~C#
-public static void setCoppaChildDirected(bool childDirected)
-~~~
-特定の年齢未満のユーザからのアクセスかどうかを設定します。  
-**YES**に設定した場合はIDFAを送りません。  
-COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
-これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
-以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)
-
-#### パラメーター
-|名前|内容|
-|---|---|
-|childDirected|特定の年齢未満のユーザかどうか|
-***
-
-#### VAMPUnitySDK.isCoppaChildDirected(deprecated)
-~~~C#
-public static bool isCoppaChildDirected()
-~~~
-[setCoppaChildDirected](#vampsetcoppachilddirecteddeprecated)で設定した値を取得します。  
-
-#### 戻り値
-[setCoppaChildDirected](#vampsetcoppachilddirecteddeprecated)で設定した値。
 ***
 
 #### VAMPUnitySDK.setChildDirected
@@ -467,6 +427,18 @@ public static void resetFrequencyCapAll()
 
 ***
 
+#### VAMPUnitySDK.setRewardKey
+~~~C#
+public static void setRewardKey(string rewardKey)
+~~~
+リワードキーを設定します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|rewardKey|リワードキー|
+***
+
 #### VAMPUnitySDK.load
 ~~~C#
 public static void load()
@@ -546,18 +518,6 @@ VAMP UnityPluginのバージョンを取得します。
 
 ### VAMPUnitySDK Delegates
 
-#### VAMPUnitySDK.GetCountryCodeCallback
-~~~C#
-public delegate void GetCountryCodeCallback(string countryCode)
-~~~
-[getCountryCode](#vampunitysdkgetcountrycode)の通知を受け取るためのデリゲートです。
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|countryCode|２文字の国コード（ JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1) ）|
-***
-
 #### VAMPUnitySDK.IsEUAccessCallback
 ~~~C#
 public delegate void IsEUAccessCallback(bool access)
@@ -588,7 +548,7 @@ public delegate void GetLocationCallback(VAMPLocation location)
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidReceive
 ~~~C#
-void VAMPDidReceive(string placementId, string adnwName)
+void VAMPDidReceive(VAMPAd ad)
 ~~~
 ロードが完了し、広告が表示できる状態になった時に通知されます。  
 nReceiveは収益性より配信準備が早いものが優先されるので、  
@@ -597,14 +557,13 @@ nReceiveは収益性より配信準備が早いものが優先されるので、
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 
 ***
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidFailToLoad
 ~~~C#
-void VAMPDidFailToLoad(VAMPError error, string placementId)
+void VAMPDidFailToLoad(VAMPError error, VAMPAd ad)
 ~~~
 広告の取得に失敗すると通知されます。  
 広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
@@ -614,12 +573,12 @@ EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-0
 |名前|内容|
 |---|---|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/API-Errors)|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidFailToShow
 ~~~C#
-void VAMPDidFailToShow(VAMPError error, string placementId)
+void VAMPDidFailToShow(VAMPError error, VAMPAd ad)
 ~~~
 広告の表示時にエラーが発生した時に通知されます。  
 視聴完了する前にユーザーがキャンセルするなど。
@@ -628,13 +587,13 @@ void VAMPDidFailToShow(VAMPError error, string placementId)
 |名前|内容|
 |---|---|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-Unity-Plugin/wiki/API-Errors)|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 
 ***
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidOpen
 ~~~C#
-void VAMPDidOpen(string placementId, string adnwName)
+void VAMPDidOpen(VAMPAd ad)
 ~~~
 広告が表示されると通知されます。  
 アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
@@ -644,30 +603,28 @@ void VAMPDidOpen(string placementId, string adnwName)
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidComplete
 ~~~C#
-void VAMPDidComplete(string placementId, string adnwName)
+void VAMPDidComplete(VAMPAd ad)
 ~~~
 インセンティブ付与可能になったタイミングで通知されます。  
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
 ※アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
-エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungle、Mintegralです。
+エンドカードを閉じた時に発生するのはAppLovin、UnityAdsです。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### VAMPUnitySDK.IVAMPListener.VAMPDidClose
 ~~~C#
-void VAMPDidClose(string placementId, string adnwName, bool adClicked)
+void VAMPDidClose(VAMPAd ad, bool adClicked)
 ~~~
 広告が閉じられた時に通知されます。
 ユーザキャンセルなども含まれるため、インセンティブ付与は[VAMPDidComplete](#vampunitysdkivamplistenervampdidcomplete)で判定してください。
@@ -675,8 +632,7 @@ void VAMPDidClose(string placementId, string adnwName, bool adClicked)
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 |adClicked|広告がクリックされたかどうか|
 
 ***
@@ -702,30 +658,28 @@ void VAMPDidExpired(string placementId)
 
 #### VAMPUnitySDK.IVAMPAdvancedListener.VAMPLoadStart
 ~~~C#
-void VAMPLoadStart(string placementId, string adnwName)
+void VAMPLoadStart(VAMPAd ad)
 ~~~
 アドネットワーク毎の広告取得が開始された時に通知されます。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 
 ***
 
 #### VAMPUnitySDK.IVAMPAdvancedListener.VAMPLoadResult
 ~~~C#
-void VAMPLoadResult(string placementId, bool success, string adnwName, string message)
+void VAMPLoadResult(VAMPAd ad, bool success, string message)
 ~~~
 アドネットワーク毎の広告取得結果が通知されます(成功/失敗どちらも通知)。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 |success|広告取得に成功したかどうか|
-|adnwName|アドネットワーク名|
 |message|メッセージ|
 ***
 
@@ -788,7 +742,7 @@ public bool PlayerCancelable { get; set; }
 ~~~
 
 動画再生中にキャンセルが可能かどうかを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 値
 動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
@@ -798,7 +752,7 @@ public bool PlayerCancelable { get; set; }
 public string PlayerAlertTitleText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 値
 アラートダイアログのタイトル
@@ -809,7 +763,7 @@ public string PlayerAlertTitleText { get; set; }
 public string PlayerAlertBodyText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 #### 値
 アラートダイアログの本文
@@ -820,7 +774,7 @@ public string PlayerAlertBodyText { get; set; }
 public string PlayerAlertCloseButtonText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの終了ボタンのテキストを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 値
 アラートダイアログの終了ボタンのテキスト
@@ -831,7 +785,7 @@ public string PlayerAlertCloseButtonText { get; set; }
 public string PlayerAlertContinueButtonText { get; set; }
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 値
 アラートダイアログの継続視聴ボタンのテキスト
@@ -961,4 +915,30 @@ public string Region { get; }
 リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。
 #### 戻り値
 地域コード
+***
+
+### VAMPUnitySDK.VAMPAd Class
+### Properties
+#### VAMPUnitySDK.VAMPAd.AdNetworkName
+~~~C#
+public string AdNetworkName { get; }
+~~~
+アドネットワーク名
+
+***
+
+#### VAMPUnitySDK.VAMPAd.PlacementId
+~~~C#
+public string PlacementId { get; }
+~~~
+広告枠ID
+
+***
+
+#### VAMPUnitySDK.VAMPAd.SeqId
+~~~C#
+public string SeqId { get; }
+~~~
+リクエスト毎にユニークなID
+
 ***
