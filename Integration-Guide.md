@@ -344,9 +344,10 @@ public IEnumerator FixScreenOrientation()
 ```
 
 ## 13. 注意事項
-[Androidの注意事項](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#9-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
-[iOSの注意事項](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#8-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)
-
+- [Androidの注意事項](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#9-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
+- [iOSの注意事項](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#8-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
+- maioはUnityバージョン2018は非推奨。Unity2019での環境推奨  
+- Unity2019.3以降ではUnity-iPhoneのターゲットのCopy Bundle Resourcesに`VAMPResource.bundle`、`AppLovinSDKResource.bundle`、`TapjoyResource.bundle`、`NendResource.bundle`、`BUAdSDK.bundle`を追加する必要があります。
 ## 14. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
