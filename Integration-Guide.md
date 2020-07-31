@@ -7,13 +7,13 @@ Unityでの開発に必要な環境がインストールされていることを
 |platform|version|
 |---|---|
 |iOS|9.0+|
-|Android|4.1+|
+|Android|4.4+|
 
 ### 動作確認環境
 |             |ver.          |
 |:-----------:|:------------:|
-|Unity        |2018.4.13f1|
-|Xcode        |11.3   |
+|Unity        |2019.2.2f1|
+|Xcode        |11.5   |
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
@@ -67,37 +67,9 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ※ ファイルは最新版のみ置いてください。  
 
 ## 5. 【iOS】その他のフレームワークをXcodeプロジェクトに追加する
-以下のライブラリを Xcode プロジェクトに追加します。  
-AdSupport.framework  
-AVFoundation.framework  
-CoreGraphics.framework  
-CoreLocation.framework  
-CoreTelephony.framework  
-MediaPlayer.framework  
-QuartzCore.framework  
-StoreKit.framework  
-SystemConfiguration.framework  
-libz.tbd or libz.dylib  
-AudioToolbox.framework  
-CFNetwork.framework  
-CoreMedia.framework  
-Foundation.framework  
-UIKit.framework  
-WebKit.framework  
-libsqlite3.dylib or libsqlite3.tbd  
-GLKit.framework  
-MessageUI.framework  
-libxml2.tbd  
-CoreMotion.framework  
-Security.framework  
-ImageIO.framework  
-CoreData.framework  
-MapKit.framework  
-MobileCoreServices.framework  
-PassKit.framework  
-libc++.tbd  
-libresolv.9.tbd
+iOSで追加する必要のあるフレームワークに関しては、こちらをご確認ください。  
 
+https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#3-%E3%81%9D%E3%81%AE%E4%BB%96framework%E3%81%AE%E8%BF%BD%E5%8A%A0
 ## 6. 【iOS】Xcodeプロジェクトに設定を追加する
 iOSアプリでは、Xcodeにて以下の設定が必要です。  
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  

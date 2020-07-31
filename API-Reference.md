@@ -1,6 +1,6 @@
-Version： v3.2.2
+Version： v3.2.7
 
-対応OS： Android4.1以降、iOS9.0以降
+対応OS： Android4.4以降、iOS9.0以降
 
 # API Reference
 - VAMPUnitySDK Class
