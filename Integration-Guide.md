@@ -55,6 +55,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ダウンロードしたVAMP_Unity_vx.x.xフォルダのios/SDKフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、アドネットワークのSDKも同様に配置してください。  
 ※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。
+※v3.2.7以降ではVAMP(iOS)、FIVE、以外のSDKはPlayServicesResolverを使用してのインストールを推奨しています。
 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
@@ -97,10 +98,15 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 </dict>
 ```
 
-## 7. 【Android】Google Play Servicesを設定する
+## 7. PlayServicesResolverを導入する
 本SDKでは提携DSPの追跡型広告を表示するためGoogle Advertising IDを使用します。 Google Advertising IDを利用するにはGoogle Play Servicesの導入が必須となります。  
 
-UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。
+UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。  
+
+また、v3.2.7からはVAMP(iOS)、FIVE以外のアドネットワークSDKの導入はPlayServicesResolerの使用を推奨しています。  
+Depenenciesファイルに関してはこちらをご参考ください。  
+
+https://github.com/AdGeneration/VAMP-Unity-Plugin/blob/master/sampleApp/Assets/ExternalDependencyManager/Editor/VAMPDependencies.xml
 
 ## 8. 【Android】その他のライブラリを追加する
 環境に合わせたバージョンで、以下のAndroidライブラリをAndroidディレクトリ配下に追加します。  
