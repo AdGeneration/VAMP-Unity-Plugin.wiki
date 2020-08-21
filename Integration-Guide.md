@@ -54,7 +54,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ## 3. iOS用SDKをプロジェクトに追加する
 ダウンロードしたVAMP_Unity_vx.x.xフォルダのios/SDKフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、アドネットワークのSDKも同様に配置してください。  
-※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。
+※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。  
 ※v3.2.7以降ではVAMP(iOS)、FIVE、以外のSDKはPlayServicesResolverを使用してのインストールを推奨しています。
 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
