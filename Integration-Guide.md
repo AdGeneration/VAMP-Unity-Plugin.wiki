@@ -356,4 +356,4 @@ public IEnumerator FixScreenOrientation()
 - Unity2019.3以降ではUnity-iPhoneのターゲットのCopy Bundle Resourcesに`VAMPResource.bundle`、`AppLovinSDKResource.bundle`、`TapjoyResource.bundle`、`NendResource.bundle`、`BUAdSDK.bundle`を追加する必要があります。
 ## 14. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
-https://ad-generation.jp/support/help/faqs/rewardedvideoad
+https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad
