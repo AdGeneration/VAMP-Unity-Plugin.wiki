@@ -1,0 +1,1 @@
+iOS14での必要な対応については[こちら](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS14)をご覧ください。

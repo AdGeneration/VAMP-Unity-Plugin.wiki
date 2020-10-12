@@ -1,4 +1,4 @@
-Version： v3.2.7
+Version： v3.3.1
 
 対応OS： Android4.4以降、iOS9.0以降
 
@@ -313,7 +313,7 @@ public static void setChildDirected(bool childDirected)
 COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
 これらの対象の国のユーザが特定の年齢未満の場合にはtrueを設定してください。  
 以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)
+(AdMob、FAN、Tapjoy、AppLovin、LINEAds)
 
 #### パラメーター
 |名前|内容|
@@ -337,7 +337,7 @@ public static void setUnderAgeOfConsen(UnderAgeOfConsent underAgeOfConsent)
 ~~~
 GDPRの対象ユーザで特定の年齢未満であるかどうかを設定します。  
 以下のアドネットワークと連動します。  
-(AdMob、AppLovin、Tapjoy)  
+(AdMob、AppLovin、Tapjoy、LINEAds)  
 
 ##### パラメーター
 |名前|内容|

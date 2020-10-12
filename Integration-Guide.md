@@ -19,7 +19,7 @@ Unityでの開発に必要な環境がインストールされていることを
 Unity Plugin  
 https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.2.7
 
-※ v3.1.3からはUnityPlugin下記からSDKをダウンロードする手順は不要です。
+※ v3.1.3からはUnityPluginを下記からSDKをダウンロードする手順は不要です。
 
 ※UnityPlugin v3.1.0はiOS SDK 3.1.0、Android SDK 3.1.2、それ以前はUnityPluginのバージョンと等しいバージョンのSDKが必要となります。  
 
@@ -54,8 +54,9 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 ## 3. iOS用SDKをプロジェクトに追加する
 ダウンロードしたVAMP_Unity_vx.x.xフォルダのios/SDKフォルダの中に入っているVAMP.embeddedframeworkを、UnityプロジェクトのiOS配下のsdkフォルダに配置してください。（sdkフォルダがない場合は作成してください。）  
 その他、アドネットワークのSDKも同様に配置してください。  
-※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。  
-※v3.2.7以降ではVAMP(iOS)、FIVE、以外のSDKはPlayServicesResolverを使用してのインストールを推奨しています。
+※v3.1.3以前のバージョンではiOS_vx.x.xフォルダのforUnity/SDK_forUnityフォルダの中に入っているSDKを使用してください。
+※v3.2.7以降ではVAMP(iOS)、LINEAds、以外のSDKはPlayServicesResolverを使用してのインストールを推奨しています。
+※AdMobを使用されない場合は[こちら](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)から`VAMP_iOS_v[VERSION]_no_admob.zip`をダウンロードし、`VAMP.embeddedframework`を置き換えてください。
 
 <a href="images/man_3.png" target="unity_man"><kbd><img src="images/man_3.png" width="480" alt="iOSのSDKインポート"></kbd></a>  
 ※ ファイルは最新版のみ置いてください。  
@@ -84,7 +85,9 @@ AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があり�
 ```
 ※上記のIDはTest IDなので実際のapp IDを使用してください。
 もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
-"The Google Mobile Ads SDK was initialized incorrectly."
+"The Google Mobile Ads SDK was initialized incorrectly."  
+
+※AdMobを使用されない場合は[こちら](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)から`VAMP_iOS_v[VERSION]_no_admob.zip`をダウンロードし、`VAMP.embeddedframework`を置き換えてください。
 
 ### TikTok Audience Networkの設定
 プロジェクトplistファイルでApp Transport Security Settingsを追加するには、まず左側の展開矢印をクリックし、さらに右側のプラスマークをクリックすると、自動的にAllow Arbitrary Loadsオプションが追加され、値がYESに変更されます。  
@@ -103,7 +106,7 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 
 UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。  
 
-また、v3.2.7からはVAMP(iOS)、FIVE以外のアドネットワークSDKの導入はPlayServicesResolerの使用を推奨しています。  
+また、v3.2.7からはVAMP(iOS)、LINEAds以外のアドネットワークSDKの導入はPlayServicesResolerの使用を推奨しています。  
 Depenenciesファイルに関してはこちらをご参考ください。  
 
 https://github.com/AdGeneration/VAMP-Unity-Plugin/blob/master/sampleApp/Assets/ExternalDependencyManager/Editor/VAMPDependencies.xml
@@ -354,6 +357,8 @@ public IEnumerator FixScreenOrientation()
 - [iOSの注意事項](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide#8-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85)  
 - maioはUnityバージョン2018は非推奨。Unity2019での環境推奨  
 - Unity2019.3以降ではUnity-iPhoneのターゲットのCopy Bundle Resourcesに`VAMPResource.bundle`、`AppLovinSDKResource.bundle`、`TapjoyResource.bundle`、`NendResource.bundle`、`BUAdSDK.bundle`を追加する必要があります。
+- TapjoyのAndroidで動画再生中にアプリアイコンをタップしてアプリに復帰したときに、Closeは通知されるが、FailToShowが通知されない事象が確認されています。
+
 ## 14. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad
