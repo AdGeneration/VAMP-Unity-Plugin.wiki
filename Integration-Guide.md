@@ -63,6 +63,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases/tag/v3.1.2
 
 ## 4. Android用SDKをプロジェクトに追加する
 ダウンロードしたandroid/SDKフォルダの中に入っているVAMP-vx.x.x.aar、vamp-unity-vx.x.x.aar、その他アドネットワークSDKをUnityプロジェクトのAndroid配下のlibsフォルダに配置してください。（libsフォルダがない場合は作成してください。）  
+※現在、VAMP、LINEAds以外はPlaySericesResolverを使ってのインストールを推奨しています。詳しくは[こちら](#7-playservicesresolverを導入する)をご覧ください  
 <a href="images/man_4_1.png" target="unity_man"><kbd><img src="images/man_4_1.png" width="480" alt="AndroidのSDKインポート"></kbd></a>  
 
 ※ x.x.xにはAndroid向けSDKのバージョン番号が含まれます。  
@@ -106,7 +107,7 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 
 UnityでGoogle Play Serviceを導入するには[PlayServicesResolver](https://github.com/googlesamples/unity-jar-resolver)等を使用してください。  
 
-また、v3.2.7からはVAMP(iOS)、LINEAds以外のアドネットワークSDKの導入はPlayServicesResolerの使用を推奨しています。  
+また、v3.2.7からはVAMP、LINEAds以外のアドネットワークSDKの導入はPlayServicesResolerの使用を推奨しています。  
 Depenenciesファイルに関してはこちらをご参考ください。  
 
 https://github.com/AdGeneration/VAMP-Unity-Plugin/blob/master/sampleApp/Assets/ExternalDependencyManager/Editor/VAMPDependencies.xml
