@@ -78,6 +78,16 @@ iOSアプリでは、Xcodeにて以下の設定が必要です。
 Targets > Build Settings > Linking > Other Linker Flagsに「-ObjC」を追加してください。  
 <a href="images/man_9.png" target="unity_man"><kbd><img src="images/man_9.png" width="480" alt="iOSのOtherLinkerFlags設定"></kbd></a>  
 
+### info.plistの設定
+iOS14でデフォルトのブラウザAppをChromeに切り替えた際に正しく遷移できなくなるケースがあるため、info.plistに↓追記必須となります
+```xml
+<key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>http</string>
+        <string>https</string>
+    </array>
+```
+
 ### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
 ```xml
