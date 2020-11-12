@@ -17,7 +17,7 @@ Unityでの開発に必要な環境がインストールされていることを
 
 ## 1. Unity PluginとVAMPを含めた各社アドネットワークのSDKをダウンロードする
 Unity Plugin  
-https://github.com/AdGeneration/VAMP-Unity-Plugin/releases/tag/v3.2.7
+https://github.com/AdGeneration/VAMP-Unity-Plugin/releases
 
 ※ v3.1.3からはUnityPluginを下記からSDKをダウンロードする手順は不要です。
 
