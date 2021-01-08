@@ -143,75 +143,10 @@ https://github.com/AdGeneration/VAMP-Unity-Plugin/blob/master/sampleApp/Assets/E
 ```
 
 ## 9. 【Android】AndroidManifest.xmlを設定する
-Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに、以下のように設定を追加します。
+Androidアプリでは、使用するAdnetworkによってAndroidManifest.xmlに設定をする必要があります。
 
-### AdGeneration(VAMP)
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-```
-
-### 接続先アドネットワーク
-
-#### AdMob
-```xml
-<meta-data
-	android:name="com.google.android.gms.ads.APPLICATION_ID"
-	android:value="[ADMOB_APP_ID]"/>
-```
-[ADMOB_APP_ID]にAdMobのAppIDを指定してください。  
-この\<meta-data\>タグはAdMob 17.0.0から必須です。  
-この設定に失敗した場合は以下のメッセージがログに表示され、アプリはクラッシュします。  
-"The Google Mobile Ads SDK was initialized incorrectly."
-
-#### AppLovin
-
-```xml
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-```
-
-*revised on 2019-12-12 v3.1.7*
-
-#### FAN
-新たに追加するpermissionはありません。
-*revised on 2019-12-12 v3.1.7*
-
-#### maio
-
-新たに追加するpermissionはありません。
-
-#### nend
-```xml
-<meta-data
-	android:name="NendDebuggable"
-	android:value="true" />
-```
-
-#### Tapjoy
-
-```xml
-<activity
-	android:name="com.tapjoy.TJAdUnitActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:hardwareAccelerated="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
-<activity
-	android:name="com.tapjoy.mraid.view.ActionHandler"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.mraid.view.Browser"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.TJContentActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar"
-	android:hardwareAccelerated="true" />
-```
-
-#### UnityAds
-
-特に追加するpermissionはありません。
+詳しくは[こちら]
+(https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual#3-androidmanifestxml%E3%81%AE%E8%A8%AD%E5%AE%9A)を参照してください。
 
 
 ## 10. proguardの設定
